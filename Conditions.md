@@ -234,7 +234,7 @@ There are four options available:
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
 ### lewd.literal
-Ensures that a value matches the specified value *exactly*.
+Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with floats.
 ```javascript
 condition = lewd.literal('42');
 condition('42');   // validates successfully
