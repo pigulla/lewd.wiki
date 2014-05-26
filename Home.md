@@ -1,1 +1,20 @@
-Welcome to the lewd wiki!
+Conditions can be defined 
+
+Shortcut | Explicit
+--- | ---
+`lewd(Array)` | `lewd.Array()`
+`lewd(Boolean)` | `lewd.Boolean()`
+`lewd(null)` | `lewd.null()`
+`lewd(Number)` | `lewd.Number()`
+`lewd(Object)` | `lewd.Object()`
+`lewd(String)` | `lewd.String()`
+`lewd(undefined)` | `lewd.undefined()`
+`lewd([1, 2, 3])` | `lewd.array(1, 2, 3)`
+`lewd({ x: Number })` | `lewd.object({ x: Number })`
+`lewd(/^[a-z]+/)` | `lewd.regex(/^[a-z]+/)`
+`lewd(42)` | `lewd.literal(42)`
+`lewd('foo')` | `lewd.literal('foo')`
+`lewd(false)` | `lewd.literal(false)`
+`lewd(null)` | `lewd.literal(null)`
+`lewd(Number, 'foo', /^x/)` | `lewd.some(Number, 'foo', /^x/)`
+
