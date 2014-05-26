@@ -1,6 +1,24 @@
 # Conditions
+lewd comes with a variety of built-in conditions:
 
-lewd comes with a variety of built-in conditions
+##### Types
+- [Array](#lewdarray)
+- [Boolean](#lewdboolean)
+- [null](#lewdnull)
+- [Number](#lewdnumber)
+- [Object](#lewdobject)
+- [String](#lewdstring)
+- [undefined](#lewdundefined)
+
+##### Logical
+ - [all](#lewdall)
+ - [none](#lewdnone)
+ - [not](#lewdnot)
+ - [some](#lewdsome)
+
+##### Structural
+- [array](#lewdarray-1)
+- [object](#lewdobject-1)
 
 ## Type Conditions
 
@@ -106,7 +124,7 @@ condition(42);   // fails
 Validates that a value is not refused by all of the given conditions.
 ```javascript
 // checks if a value is either a number, string or null
-condition = lewd.some(Number, String, null)('x');
+condition = lewd.some(Number, String, null);
 condition('x');    // validates successfully
 condition(false);  // fails
 ```
@@ -179,21 +197,10 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
 
 
-### Content Conditions
+## Content Conditions
 These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may cast the value to that type if needed (which you may or may not want).
 
-#### lewd.regex
-Ensures that a value matches a given regular expression.
- 
-```javascript
-condition = lewd.regex(/^[A-Z]/);
-condition('Hello!');  // validates successfully
-condition('hello!');  // fails
-```
-     
-Remember that any value validated by the regex condition will automatically be cast to a string. Thus, it only really makes sense to be used on strings or numbers.
-
-#### lewd.len
+### lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
 
 ```javascript
@@ -210,15 +217,23 @@ There are four options available:
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
+### lewd.literal
+Ensures that a value matches the specified value *exactly*.
+```javascript
+condition = lewd.literal('42');
+condition('42');   // validates successfully
+condition(42);     // fails (it's a number, not a string)
+condition(' 42');  // fails (has a preceding whitespace)
+```
+This condition only accepts primitive values, i.e. strings, numbers, booleans and null.
 
-#### lewd.range
+### lewd.range
 Ensures that a value is within a certain numeric range.
-
 ```javascript
 condition = lewd.range({ min: 2 });
-condition([1, 2, 3]);  // validates successfully
-condition('Hi');       // validates successfully
-condition([]);         // fails
+condition(42);  // validates successfully
+condition(0);   // fails
+condition('4'); // validates successfully because '"4" > 2' evaluates to true
 ```
 
 There are four options available:
@@ -230,9 +245,21 @@ There are four options available:
 
 Remember that this condition will be evaluated using the `>` and `<` operators. Thus, it only makes sense to be used on numbers.
 
-#### lewd.set
-#### lewd.isoDateTime
-#### lewd.literal
+### lewd.regex
+Ensures that a value matches a given regular expression.
+ 
+```javascript
+condition = lewd.regex(/^[A-Z]/);
+condition('Hello!');  // validates successfully
+condition('hello!');  // fails
+```
+     
+Remember that any value validated by this condition will automatically be cast to a string. Thus, it only really makes sense to be used on strings or numbers.
+
+## Specialized Conditions
+
+### lewd.set
+### lewd.isoDateTime
 
 ### Custom Error Messages
     
