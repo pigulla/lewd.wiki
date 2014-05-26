@@ -1,7 +1,7 @@
 # Conditions
 lewd comes with a variety of built-in conditions:
 
-##### Types
+##### Type
 - [Array](#lewdarray)
 - [Boolean](#lewdboolean)
 - [null](#lewdnull)
@@ -10,15 +10,27 @@ lewd comes with a variety of built-in conditions:
 - [String](#lewdstring)
 - [undefined](#lewdundefined)
 
-##### Logical
+##### Logic
  - [all](#lewdall)
  - [none](#lewdnone)
  - [not](#lewdnot)
  - [some](#lewdsome)
 
-##### Structural
+##### Structure
 - [array](#lewdarray-1)
 - [object](#lewdobject-1)
+
+##### Content
+- [len](#lewdlen)
+- [literal](#lewdliteral)
+- [range](#lewdrange)
+- [regex](#lewdregex)
+
+##### Specialized
+- [integer](#lewdinteger)
+- [isoDateTime](#lewdisodatetime)
+
+***
 
 ## Type Conditions
 
@@ -90,6 +102,8 @@ This condition is useful if you want to want to make sure an object has a specif
 lewd({ myKey: undefined });
 ```
 
+***
+
 ## Logical Conditions
 If no conditions are specified, `all`. `some` and `none` will accept any value.
 
@@ -129,6 +143,7 @@ condition('x');    // validates successfully
 condition(false);  // fails
 ```
 
+***
 
 ## Structural Conditions
 
@@ -196,6 +211,7 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
 If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
 
+***
 
 ## Content Conditions
 These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may cast the value to that type if needed (which you may or may not want).
@@ -256,14 +272,23 @@ condition('hello!');  // fails
      
 Remember that any value validated by this condition will automatically be cast to a string. Thus, it only really makes sense to be used on strings or numbers.
 
+***
+
 ## Specialized Conditions
 
-### lewd.set
-### lewd.isoDateTime
-
-### Custom Error Messages
-    
-### Custom Conditions
+### lewd.integer
+Ensures that a value is an integer. Since there is no actual integer data type in JavaScript this condition instead checks if the value is a number and (when cast to a string) matches the regular expression `^-?\d+$`.
 ```javascript
-function (value:*[, path:Array.<string>]) throws ConditionViolationException
+condition = lewd.integer();
+condition(13);     // validates successfully
+condition(-17.0);  // validates successfully
+condition(42.01);  // fails
+```
+
+### lewd.isoDateTime
+Ensures that a value is a string in [ISO 8601 extended format](http://en.wikipedia.org/wiki/ISO_8601) that is parsable by the `Date.parse` method.
+```javascript
+condition = lewd.isoDateTime();
+condition('2014-01-22T00:00:00.000Z');  // validates successfully
+condition('2014-01-22T25:00:00.000Z');  // fails (invalid hour part)
 ```
