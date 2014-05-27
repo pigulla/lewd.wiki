@@ -3,7 +3,9 @@ lewd can easily be extended with your own conditions. All you have to do is defi
 ```javascript
 function myValidator(value, path) {
     if (...) {
-        throw new lewd.ConditionViolationException(value, path, 'The value is not acceptable!');
+        throw new lewd.ConditionViolationException(
+            value, path, 'The value is not acceptable!'
+        );
     }
     // no need to do anything if the value is good
 }

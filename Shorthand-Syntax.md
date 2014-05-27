@@ -1,4 +1,4 @@
-## Shorthand Syntax
+# Shorthand Syntax
 Most conditions can also be created via a shortened syntax using the overloaded `lewd` function itself:
 
 Shorthand Syntax | Regular Syntax| Notes
@@ -17,4 +17,20 @@ Shorthand Syntax | Regular Syntax| Notes
 `lewd('foo')` | `lewd.literal('foo')` | 
 `lewd(false)` | `lewd.literal(false)` | 
 `lewd(Number, 'foo', /^x/)` | `lewd.some(Number, 'foo', /^x/)` | Takes any number of arguments
-`lewd(Set(['a', 'b']))` | `lewd.some('a', 'b')` | Uses [harmony-collections](https://github.com/Benvie/harmony-collections)
+
+***
+
+Most conditions wrap values automatically so you don't have to do that yourself. For instance, the most verbose way to define an object with two properties would be:
+```javascript
+lewd.object({
+    x: lewd(Number),
+    y: lewd.array(lewd.String(), lewd.null());
+});
+```
+Leveraging lewd's auto-wrap feature, this can be written much more concisely:
+```javascript
+lewd({
+    x: Number,
+    y: [String, null]
+});
+```

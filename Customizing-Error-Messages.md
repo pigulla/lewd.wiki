@@ -13,7 +13,7 @@ lewd.all(
     lewd.range({ min: 10, max: 20 }
 ).because('must be a number between 0 and 5 or 10 and 20');
 ```
-##### Templates
+### Templating
 The message text can contain placeholders to insert parts of the original error. Besides condition-specific variables you can also use the following:
 
  - `originalMessage: string`  
