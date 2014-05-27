@@ -1,4 +1,4 @@
-# Conditions
+# Built-in Conditions
 lewd comes with a variety of built-in conditions:
 
 ##### Type
