@@ -1,9 +1,9 @@
-## Custom Conditions
+# Custom Conditions
 lewd can easily be extended with your own conditions. All you have to do is define a function that takes two arguments, the value to validate and the path to that value, and throws a `ConditionViolationException` if the value is not acceptable:
 ```javascript
 function myValidator(value, path) {
     if (...) {
-        throw new ConditionViolationException(value, path, 'The value is not acceptable!');
+        throw new lewd.ConditionViolationException(value, path, 'The value is not acceptable!');
     }
     // no need to do anything if the value is good
 }
