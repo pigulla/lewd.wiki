@@ -38,5 +38,4 @@ Shorthand Syntax | Regular Syntax| Notes
 `lewd(42)` | `lewd.literal(42)` | 
 `lewd('foo')` | `lewd.literal('foo')` | 
 `lewd(false)` | `lewd.literal(false)` | 
-`lewd(null)` | `lewd.literal(null)` | 
 `lewd(Number, 'foo', /^x/)` | `lewd.some(Number, 'foo', /^x/)` | Takes any number of arguments
