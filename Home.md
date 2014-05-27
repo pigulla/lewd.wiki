@@ -39,3 +39,4 @@ Shorthand Syntax | Regular Syntax| Notes
 `lewd('foo')` | `lewd.literal('foo')` | 
 `lewd(false)` | `lewd.literal(false)` | 
 `lewd(Number, 'foo', /^x/)` | `lewd.some(Number, 'foo', /^x/)` | Takes any number of arguments
+`lewd(Set(['a', 'b']))` | `lewd.some('a', 'b')` | uses [harmony-collections](https://github.com/Benvie/harmony-collections)
