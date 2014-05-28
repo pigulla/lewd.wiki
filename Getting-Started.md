@@ -17,15 +17,16 @@ validator(42);
 Take a look at the [shorthand syntax](./Shorthand-Syntax) page to see all the ways how the lewd function can be utilized.
 
 ### Validating Arrays
-The simplest way to validate arrays is to invoke `lewd` with an array containing a list of acceptable conditions. For instance, if you want to make sure an array contains only numbers and strings (in any combination) you can do:
+The simplest way to validate arrays is to invoke `lewd` with an array containing a list of acceptable conditions. For instance, if you want to make sure an array contains only numbers you can do:
 ```javascript
-validator = lewd([Number, String]);
+validator = lewd([Number]);
 ```
 
 You can of course also use more interesting conditions:
 ```javascript
 // make sure an array only contains numbers between 1 and 5 or 8 and 12
 validator = lewd([
+    Number,
     lewd.range({ min: 1, max: 5 },
     lewd.range({ min: 8, max: 12 }
 ]);

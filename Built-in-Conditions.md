@@ -148,7 +148,7 @@ condition(false);  // fails
 ## Structural Conditions
 
 ### lewd.array
-Ensures that the value is an array and all its elements satisfy the given conditions.
+Ensures that the value is an array and all its elements satisfy the given condition.
 
 ```javascript
 condition = lewd.array(Number);
@@ -157,6 +157,13 @@ condition([13, 42]);  // validates successfully
 condition(42);        // fails (42 is not an array)
 condition(['42']);    // fails ('42' is not a number)
 ```
+
+If more than one parameter is given the values must satisfy *all* of them:
+```javascript
+lewd.array(String, /^1/, /1$/);  // will only match strings that start and end with '1'
+ ewd.array(String, Number);      // won't match anything, a value can only be of one type
+``` 
+If no parameter is given the behaviour is identical to that of `lewd.Array()`, i.e. it only requires the value to be an array and no restrictions are imposed on its values.
 
 
 ### lewd.object

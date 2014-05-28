@@ -29,10 +29,10 @@ var validator = lewd({
 validator(data);
 ```
 
-You can also construct more complex validation structures. For instance, if you want to ensure a list only contains strings that start with "x" *or* booleans, you can do this:
+You can also construct more complex validation structures. For instance, if you want to ensure a list only contains strings that start with "x" and  booleans (in any combination), you can do this:
 
 ```javascript
-validator = lewd([lewd.all(String, /^x/), Boolean]);
+validator = lewd.array(lewd.some(lewd.all(String, /^x/), Boolean)),
 ```
 
 ## Installation
