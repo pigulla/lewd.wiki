@@ -23,16 +23,15 @@ Validates the following JSON data:
 
 ### Example: Address Book Entry
 ```javascript
-lewd({
-    firstName: String,
-    lastName: String,
+lewd.object({
+    firstName: lewd.required(String),
+    lastName: lewd.required(String),
     title: lewd('Mr', 'Mrs'),
     dob: lewd.isoDateTime(),
     city: String,
     zip: lewd.all(Number, lewd.range({ min: 1000, max: 99999 }))
 }, { 
-    byDefault: 'optional',
-    required: ['firstName', 'lastName']
+    byDefault: 'optional'
 });
 ```
 Validates the following JSON data:
@@ -52,18 +51,16 @@ Validates the following JSON data:
 var positiveInt = lewd.all(lewd.integer(), lewd.range({ min: 1 }));
 lewd({
     title: String,
-    price: lewd.all(Number, lewd.range({ min: 0 })),
+    price: lewd.optional(lewd.all(Number, lewd.range({ min: 0 }))),
     hasIndex: Boolean,
-    chapters: [lewd.object({
+    chapters: [lewd({
         title: String,
         pages: positiveInt,
-        footnotes: [{
+        footnotes: lewd.optional([{
             id: positiveInt,
             text: String
-        }]
-    }), { optional: 'footnotes' }]
-}, {
-    optional: ['price']
+        }])
+    })]
 })
 ```
 Validates the following JSON data:

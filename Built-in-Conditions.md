@@ -179,20 +179,23 @@ condition({ x: '', y: null });  // validates
 ```
 
 ##### Optional and required keys
-By default all specified keys are required. If you want to make certain keys optional you can list them in the `optional` config option:
+By default all specified keys are required. If you want to make certain keys optional you can mark them as such using `lewd.optional`:
 ```javascript
-condition = lewd.object({ x: Number, y: Boolean }, { optional: ['y'] });
+condition = lewd.object({
+    x: Number,
+    y: lewd.optional(Boolean)
+});
 condition({ x: 42 });            // validates
 condition({ x: 42, y: true });   // validates
 condition({ x: 42, z: false });  // fails (key 'z' is unexpected)
 ```
 
-If the object you are describing has more optional than required keys it makes sense to list those instead. To do so you can change the default from required to optional by setting the `byDefault` option and using the `optional` config setting:
+If the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
 ```javascript
 // the following statements are equivalent:
-lewd.object({ x: Number, y: Boolean }, { optional: ['y'] });   // by default all values are required
-lewd.object({ x: Number, y: Boolean }, { byDefault: 'required', optional: ['y'] });
-lewd.object({ x: Number, y: Boolean }, { byDefault: 'optional', required: ['x'] });
+lewd.object({ x: Number, y: lewd.optional(Boolean) });   // by default all values are required
+lewd.object({ x: Number, y: lewd.optional(Boolean) }, { byDefault: 'required' });
+lewd.object({ x: lewd.required(Number), y: Boolean }, { byDefault: 'optional' });
 ```
 
 ##### Validating keys and values generically
