@@ -33,6 +33,7 @@ lewd comes with a variety of built-in conditions:
 ***
 
 ## Type Conditions
+The expected type of all type conditions are available within the message template via `${type}`, e.g. `lewd(Number).because('expected was: ${type}')`.
 
 ### lewd.Array
 Ensure that a value is an array.
@@ -218,6 +219,9 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
 If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys.
 
+##### Template data
+When a missing or unexpected key is found the message template can access its name via `${key}`.
+
 ***
 
 ## Content Conditions
@@ -239,6 +243,9 @@ There are four options available:
   - `max` (number): the maximum allowed value
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
+
+##### Template data
+The config options are also available within the message template, e.g. via `${max}`.
 
 ### lewd.literal
 Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with floats.
@@ -267,6 +274,9 @@ There are four options available:
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
 Remember that this condition will be evaluated using the `>` and `<` operators. Thus, it only makes sense to be used on numbers.
+
+##### Template data
+The config options are also available within the message template, e.g. via `${max}`.
 
 ### lewd.regex
 Ensures that a value matches a given regular expression.
