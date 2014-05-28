@@ -36,7 +36,7 @@ validator = lewd([lewd.all(String, /^x/), Boolean]);
 ```
 
 ## Installation
-Simply install lewd like any other Node.JS module:
+lewd has been tested on Node.JS 0.10 and later, it may or may not work on earlier versions. It can be installed via `npm` like any other module:
 
     npm install --save lewd
     
