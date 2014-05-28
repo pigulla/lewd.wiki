@@ -190,7 +190,7 @@ condition({ x: 42, y: true });   // validates
 condition({ x: 42, z: false });  // fails (key 'z' is unexpected)
 ```
 
-If the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
+In cases where the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
 ```javascript
 // the following statements are equivalent:
 lewd.object({ x: Number, y: lewd.optional(Boolean) });   // by default all values are required
@@ -212,7 +212,19 @@ You can also use a shortcut notation and specify the keys and values conditions 
 ```javascript
 condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
-If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
+Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
+
+##### Sanitization
+There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `sanitize` option. If set to true, all properties are silently removed where either the key or the value did not validate successfully.
+```javascript
+data = { a: 1, b: 2, c: 3 };
+condition = lewd.object(
+    { a: Number, b: String },
+    { allowExtra: true, sanitize: true }
+);
+
+// validation succeeds, data is now: { a: 1, c: 3 }
+```
 
 ***
 
