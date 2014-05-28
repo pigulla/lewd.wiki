@@ -27,6 +27,8 @@ The message text can contain placeholders to insert parts of the original error.
  - `valueStr: string`  
    a human-readable version of `value`
 
+You can find more information about these properties in the section about [validation failures](./Getting-Started#the-path-and-pathstr-properties).
+
 So in practice your custom error message may look like this:
 ```javascript
 lewd(String).because('The error "${originalMessage}" occurred at location ${pathStr}');

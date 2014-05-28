@@ -33,6 +33,7 @@ lewd comes with a variety of built-in conditions:
 ***
 
 ## Type Conditions
+The expected type of all type conditions are available within the message template via `${type}`, e.g. `lewd(Number).because('expected was: ${type}')`.
 
 ### lewd.Array
 Ensure that a value is an array.
@@ -41,7 +42,7 @@ Ensure that a value is an array.
 lewd.Array()([1, 2, 3]);  // validates successfully
 lewd.Array()(42);         // fails
 ```    
-Do not confuse this condition with `lewd.array` in lower case. This condition does nothing but a simple type check wheres `lewd.array` also validates the content, i.e. the individual array elements.
+Do not confuse this condition with `lewd.array` in lower case. This condition does nothing but a simple type check whereas `lewd.array` also validates the content, i.e. the individual array elements.
 
 ### lewd.Boolean
 Ensure that a value is of type `boolean`.
@@ -77,7 +78,7 @@ lewd.Object()(null);  // fails
     
 Keep in mind that this condition only accepts plain JavaScript objects, i.e. objects created via the `Object` constructor (as is the case with objects created from deserialized JSON data).
 
-Do not confuse this condition with `lewd.object` in lower case. This condition does nothing but a simple type check wheres `lewd.object` also validates the content, i.e. the properties and their values.
+Do not confuse this condition with `lewd.object` in lower case. This condition does nothing but a simple type check whereas `lewd.object` also validates the content, i.e. the properties and their values.
 
 
 ### lewd.String
@@ -148,7 +149,7 @@ condition(false);  // fails
 ## Structural Conditions
 
 ### lewd.array
-Ensures that the value is an array and all its elements satisfy the given conditions.
+Ensures that the value is an array and all its elements satisfy the given condition.
 
 ```javascript
 condition = lewd.array(Number);
@@ -158,6 +159,12 @@ condition(42);        // fails (42 is not an array)
 condition(['42']);    // fails ('42' is not a number)
 ```
 
+If more than one parameter is given the values must satisfy *all* of them:
+```javascript
+lewd.array(String, /^1/, /1$/);  // will only match strings that start and end with '1'
+ ewd.array(String, Number);      // won't match anything, a value can only be of one type
+``` 
+If no parameter is given the behaviour is identical to that of `lewd.Array()`, i.e. it only requires the value to be an array and no restrictions are imposed on its values.
 
 ### lewd.object
 Ensures that the value is an object with the specified keys and values. This is probably the most frequently used condition so it is explained in more detail.
@@ -226,6 +233,9 @@ condition = lewd.object(
 // validation succeeds, data is now: { a: 1, c: 3 }
 ```
 
+##### Template data
+When a missing or unexpected key is found the message template can access its name via `${key}`.
+
 ***
 
 ## Content Conditions
@@ -247,6 +257,9 @@ There are four options available:
   - `max` (number): the maximum allowed value
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
+
+##### Template data
+The config options are also available within the message template, e.g. via `${max}`.
 
 ### lewd.literal
 Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with floats.
@@ -275,6 +288,9 @@ There are four options available:
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
 Remember that this condition will be evaluated using the `>` and `<` operators. Thus, it only makes sense to be used on numbers.
+
+##### Template data
+The config options are also available within the message template, e.g. via `${max}`.
 
 ### lewd.regex
 Ensures that a value matches a given regular expression.

@@ -10,8 +10,8 @@ Shorthand Syntax | Regular Syntax| Notes
 `lewd(Object)` | `lewd.Object()` | 
 `lewd(String)` | `lewd.String()` | 
 `lewd(undefined)` | `lewd.undefined()` | 
-`lewd([1, 2, 3])` | `lewd.array(1, 2, 3)` | Note the missing brackets
-`lewd({ x: Number })` | `lewd.object({ x: Number })` | 
+`lewd([String, /x/])` | `lewd.array(String, /x/)` | Note the missing brackets
+`lewd({ x: Number })` | `lewd.object({ x: Number })` | You can not use [options](./Built-in-Conditions#lewdobject-1) with the shorthand notation
 `lewd(/^[a-z]+/)` | `lewd.regex(/^[a-z]+/)` | 
 `lewd(42)` | `lewd.literal(42)` | 
 `lewd('foo')` | `lewd.literal('foo')` | 
@@ -32,6 +32,6 @@ Leveraging lewd's auto-wrap feature, this can be written much more concisely:
 ```javascript
 lewd({
     x: Number,
-    y: [String, null]
+    y: [Number, lewd.range({ max: 10 })]
 });
 ```

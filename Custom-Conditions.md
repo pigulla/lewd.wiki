@@ -29,3 +29,15 @@ condition = lewd({
     y: Number
 });
 ```
+### Simplified inline conditions
+As of v0.2 you can define custom conditions even easier because you don't have to throw the exception yourself anymore. Instead you can simply return `false` (in which case a default error message is used) or return the message itself: 
+```javascript
+onlySmallNumbers = lewd(Number, function (value) { return value < 5; });
+```
+Beware that in order for the validator to fail the function must return the boolean value `false`, not `undefined`, `null` or some other falsy value.
+```javascript
+onlyLargeNumbers = lewd(Number, function (value) {
+    if (value < 100) return 'Large numbers only!';
+});
+```
+Any return value that is neither `false` nor a string is interpreted as the function having validated.
