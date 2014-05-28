@@ -209,7 +209,7 @@ You can also use a shortcut notation and specify the keys and values conditions 
 ```javascript
 condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
-If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
+If you do so you obviously can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys.
 
 ***
 
