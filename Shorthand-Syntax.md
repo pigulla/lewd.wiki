@@ -11,7 +11,7 @@ Shorthand Syntax | Regular Syntax| Notes
 `lewd(String)` | `lewd.String()` | 
 `lewd(undefined)` | `lewd.undefined()` | 
 `lewd([1, 2, 3])` | `lewd.array(1, 2, 3)` | Note the missing brackets
-`lewd({ x: Number })` | `lewd.object({ x: Number })` | You can not use [options](./Built-in-Conditions#lewdobject-1) with the shortcut notation
+`lewd({ x: Number })` | `lewd.object({ x: Number })` | You can not use [options](./Built-in-Conditions#lewdobject-1) with the shorthand notation
 `lewd(/^[a-z]+/)` | `lewd.regex(/^[a-z]+/)` | 
 `lewd(42)` | `lewd.literal(42)` | 
 `lewd('foo')` | `lewd.literal('foo')` | 
