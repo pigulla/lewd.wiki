@@ -40,23 +40,34 @@ var validator = lewd({
 ```
 These definitions can be nested as deeply as you want.
 
+***
+
 ### Handling validation failures
-When a validator fails it throws an `ConditionValidationException` which you should catch and handle. These exceptions have a `message` property which you can use to display error messages. To do so you can also access the `path` property that contains information as to where the validation failed:
+When a validator fails it throws an `ConditionValidationException` which you should catch and handle. These exceptions have a `message` property describing the nature of the error that occurred:
 ```javascript
 try {
     lewd([String])(['a', 'b', 42, 'd']);
 } catch (e) {
     if (e instanceof lewd.ConditionValidationException) {
-        console.warn('Condition failed at: ' + e.path.join('.') + ': ' + e.message);
+        console.warn('Data is invalid because: ' + e.message);
     } else {
-        // this shouldn't happen but just in case
+        throw e;
     }
 }
 ```
 
-##### The `path` property
-The `path` property contains the "path" from the root of the validated value to the item that actually caused the validation to fail. For instance, if an array has an invalid value at index two, the corresponding path will be `['#2']`. If an object has an invalid property `x`, the path will be `['x']`. For more deeply nested objects and arrays the path property will obviously contain more entries:
+These exceptions also have the following properties you can utilize to construct more helpful messages to the user of your application:
+
+##### The `path` and `pathStr` properties
+The `path` property contains the "path" from the root of the validated value to the item that actually caused the validation to fail. Each object and array adds a step by appending the name of the key or the index of the element to the path array, respectively. For top level values, i.e. values that are not contained in an array or object, the `path` array is empty. 
+
+For instance, if an array has an invalid value at index two, the corresponding path will be `['#2']`. If an object has an invalid property `x`, the path will be `['x']`. For more deeply nested objects and arrays the path property will obviously contain more entries:
 ```javascript
 var o = { x: [{ a: 42 }] }
-// the path of 'a' is ['x', '#0', 'a']
+// the path of the value 42 is ['x', '#0', 'a']
 ```
+
+For convenience, a stringifed version of `path` is readily available as `pathStr`. It is the same as `e.path.join('.')`  except that it defaults to `.` (instead of the empty string) for top level values.
+
+##### The `value` and `valueStr` properties
+The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:123>"some re..."` instead of `"some really really long string (...)"`.

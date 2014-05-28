@@ -4,11 +4,11 @@ For illustrative purposes we have compiled a few more complex examples.
 
 ### Example: Log Messages
 ```javascript
-lewd([
+lewd([{
     timestamp: lewd.isoDateTime(),
     level: lewd('verbose', 'info', 'warning', 'error'),
     message: String
-]);
+}]);
 ```
 
 Validates the following JSON data:
@@ -21,15 +21,16 @@ Validates the following JSON data:
 
 ***
 
-### Example: Address Book Entry
+### Example: Address
 ```javascript
-lewd({
+lewd.object({
     firstName: String,
     lastName: String,
     title: lewd('Mr', 'Mrs'),
     dob: lewd.isoDateTime(),
     city: String,
-    zip: lewd.all(Number, lewd.range({ min: 1000, max: 99999 }))
+    zip: lewd.all(Number, lewd.range({ min: 1000, max: 99999 })),
+    street: String
 }, { 
     byDefault: 'optional',
     required: ['firstName', 'lastName']
@@ -44,29 +45,33 @@ Validates the following JSON data:
     "zip": 12345
 }
 ```
+You can not use lewd to validate that an entry either contains both `zip` and `city` or neither, this must be handled by your application.
 
 ***
 
 ### Example: Book
+For clarity we split the definition up into smaller parts:
 ```javascript
-var positiveInt = lewd.all(lewd.integer(), lewd.range({ min: 1 }));
-lewd({
-    title: String,
-    price: lewd.all(Number, lewd.range({ min: 0 })),
-    hasIndex: Boolean,
-    chapters: [lewd.object({
+var positiveInt = lewd.all(lewd.integer(), lewd.range({ min: 1 })),
+    chapter = lewd.object({
         title: String,
         pages: positiveInt,
         footnotes: [{
             id: positiveInt,
             text: String
         }]
-    }), { optional: 'footnotes' }]
+    }, { optional: ['footnotes'] });
+
+var book = lewd.object({
+    title: String,
+    price: lewd.all(Number, lewd.range({ min: 0 })),
+    hasIndex: Boolean,
+    chapters: lewd.all([chapter], lewd.len({ min: 2 }))
 }, {
     optional: ['price']
 })
 ```
-Validates the following JSON data:
+Does not validate the following JSON data because there are too few chapters:
 ```javascript
 {
     "title": "lewd for hackers",
