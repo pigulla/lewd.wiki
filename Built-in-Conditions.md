@@ -222,16 +222,17 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
 
 ##### Sanitization
-There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `sanitize` option. If set to true, all properties are silently removed where either the key or the value did not validate successfully.
+There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `sanitize` option. If set to true, all properties are silently removed where the key is either unexpected or did not validate successfully.
 ```javascript
-data = { a: 1, b: 2, c: 3 };
+data = { a: 1, b: '2', c: 3 };
 condition = lewd.object(
     { a: Number, b: String },
-    { allowExtra: true, sanitize: true }
+    { sanitize: true }
 );
 
-// validation succeeds, data is now: { a: 1, c: 3 }
+// validation succeeds, data is now: { a: 1, b: '2' }
 ```
+When sanitization is enabled the object will effectively never fail validation (because any failed validation will simply cause the corresponding property to be removed). 
 
 ##### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
