@@ -24,8 +24,11 @@ validator = lewd([Number, String]);
 
 You can of course also use more interesting conditions:
 ```javascript
-// make sure an array only contains numbers between one and nine
-validator = lewd([Number, lewd.range({ min: 1, max: 9 }]);
+// make sure an array only contains numbers between 1 and 5 or 8 and 12
+validator = lewd([
+    lewd.range({ min: 1, max: 5 },
+    lewd.range({ min: 8, max: 12 }
+]);
 ```
 
 ### Validating Objects
