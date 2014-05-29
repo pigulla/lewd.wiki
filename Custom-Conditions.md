@@ -17,7 +17,7 @@ condition(42);
 
 // or in a more complex scenario:
 condition = lewd({
-    x: lewd.all(Number, lewd(myValidator))
+    x: lewd.all(Number, myValidator)
 });
 ```
 
@@ -40,4 +40,4 @@ onlyLargeNumbers = lewd(Number, function (value) {
     if (value < 100) return 'Large numbers only!';
 });
 ```
-Any return value that is neither `false` nor a string is interpreted as the function having validated.
+Any return value that is neither `false` nor a string is interpreted as the function having succeeded.

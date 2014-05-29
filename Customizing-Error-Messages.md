@@ -1,11 +1,11 @@
-## Customized Error Messages
+# Customized Error Messages
 When a condition fails it throws an exception with a detailed error message describing why and were the validation failed. You can provide a custom error message by calling a condition's `because` method:
 ```javascript
 var condition = lewd(String).because('must be a string');
 condition(42);  // throws an exception with the above message
 ```
 
-Custom error messages are usually not necessary for simple conditions. However, composite conditions like `all` and `some` have very generic descriptions like "not all conditions are satisfied" so providing your own can be very helpful.
+Custom error messages are usually not necessary for simple conditions. However, composite conditions like `all` and `some` have very generic descriptions like "not all conditions are satisfied" so providing your own can be helpful.
 ```javascript
 lewd.all(
     Number,
@@ -18,7 +18,7 @@ The message text can contain placeholders to insert parts of the original error.
 
  - `originalMessage: string`  
    the original description
- - `path: string[]`  
+ - `path: Array.<string>`  
    the path to the location in the object where the validation failed
  - `pathStr: string`  
    the stringified version of `path`

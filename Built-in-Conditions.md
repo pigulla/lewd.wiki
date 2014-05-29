@@ -72,8 +72,9 @@ lewd.Number()('42');   // fails
 Ensure that a value is of type `object`. 
 
 ```javascript
-lewd.Object()({});    // validates successfully
-lewd.Object()(null);  // fails
+lewd.Object()({});          // validates successfully
+lewd.Object()(null);        // fails
+lewd.Object()(new Date());  // fails (not a plain object)
 ```
     
 Keep in mind that this condition only accepts plain JavaScript objects, i.e. objects created via the `Object` constructor (as is the case with objects created from deserialized JSON data).
@@ -93,8 +94,8 @@ lewd.String()(42);       // fails
 An "accept anything" condition that never refutes a value.
 
 ```javascript
-lewd.undefined()('hey');  // fails
-lewd.undefined()(null);   // fails
+lewd.undefined()('hey');  // validates successfully
+lewd.undefined()(null);   // validates successfully
 ```
 
 This condition is useful if you want to want to make sure an object has a specific key but don't care about its value:
@@ -161,8 +162,8 @@ condition(['42']);    // fails ('42' is not a number)
 
 If more than one parameter is given the values must satisfy *all* of them:
 ```javascript
-lewd.array(String, /^1/, /1$/);  // will only match strings that start and end with '1'
- ewd.array(String, Number);      // won't match anything, a value can only be of one type
+lewd.array(String, /^1/, /1$/);  // only match strings that start and end with '1'
+lewd.array(String, Number);      // always fails, a value can only be of one type
 ``` 
 If no parameter is given the behaviour is identical to that of `lewd.Array()`, i.e. it only requires the value to be an array and no restrictions are imposed on its values.
 
@@ -200,7 +201,7 @@ condition({ x: 42, z: false });  // fails (key 'z' is unexpected)
 In cases where the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
 ```javascript
 // the following statements are equivalent:
-lewd.object({ x: Number, y: lewd.optional(Boolean) });   // by default all values are required
+lewd.object({ x: Number, y: lewd.optional(Boolean) });
 lewd.object({ x: Number, y: lewd.optional(Boolean) }, { byDefault: 'required' });
 lewd.object({ x: lewd.required(Number), y: Boolean }, { byDefault: 'optional' });
 ```
@@ -211,7 +212,7 @@ Sometimes you can't (or don't want to) explicitly list all valid keys or values.
 condition = lewd.object({ x: String }, { keys: /^[a-z]+$/, values: Number });
 condition({ x: '', y: 42, z: 0 });  // validates
 condition({ x: '', y: '42' });      // fails (the value '42' is not a number)
-condition({ x: '', Y: 42 });        // fails (the key 'Y' does not match the regular expression)
+condition({ x: '', Y: 42 });        // fails (42 does not match the regular expression)
 ```
 If you specify the `keys` or `values` option, `allowExtra` automatically defaults to `true`.
 
@@ -219,7 +220,7 @@ You can also use a shortcut notation and specify the keys and values conditions 
 ```javascript
 condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
-Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k`and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys and values, respectively.
+Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k` and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys.
 
 ##### Sanitization
 There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `sanitize` option. If set to true, all properties are silently removed where the key is either unexpected or did not validate successfully.
@@ -240,7 +241,7 @@ When a missing or unexpected key is found the message template can access its na
 ***
 
 ## Content Conditions
-These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may cast the value to that type if needed (which you may or may not want).
+These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may implicitly cast the value to that type if needed (which you may or may not want).
 
 ### lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
@@ -255,7 +256,7 @@ condition({ x: 42 });  // fails
 There are four options available:
 
   - `min` (number): the minimum allowed value (defaults to `0`)
-  - `max` (number): the maximum allowed value
+  - `max` (number): the maximum allowed value (defaults to `Infinity`)
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
@@ -263,7 +264,7 @@ There are four options available:
 The config options are also available within the message template, e.g. via `${max}`.
 
 ### lewd.literal
-Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with floats.
+Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with numbers.
 ```javascript
 condition = lewd.literal('42');
 condition('42');   // validates successfully
@@ -283,8 +284,8 @@ condition('4'); // validates successfully because '"4" > 2' evaluates to true
 
 There are four options available:
 
-  - `min` (number): the minimum allowed value (defaults to negative infinity)
-  - `max` (number): the maximum allowed value (defaults to infinity)
+  - `min` (number): the minimum allowed value (defaults to `-Infinity`)
+  - `max` (number): the maximum allowed value (defaults to `Infinity`)
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 

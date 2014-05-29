@@ -31,6 +31,7 @@ validator = lewd([
     lewd.range({ min: 8, max: 12 }
 ]);
 ```
+The elements of the definition array are interpreted as conditions, which must all be satisfied.
 
 ### Validating Objects
 In most cases you will want to define objects with properties, some of which will oftentimes be optional You can express these structures in lewd like this:
@@ -38,9 +39,9 @@ In most cases you will want to define objects with properties, some of which wil
 var lewd = require('lewd');
 var validator = lewd({
     name: String,
-    age: Number,
-    sex: lewd('male', 'female')
-}, { optional: ['sex', 'age'] });
+    age: lewd.optional(Number),
+    sex: lewd.optional('male', 'female')
+});
 ```
 These definitions can be nested as deeply as you want.
 
@@ -55,6 +56,8 @@ try {
     if (e instanceof lewd.ConditionValidationException) {
         console.warn('Data is invalid because: ' + e.message);
     } else {
+        // conditions really shouldn't throw any other exceptions,
+        // but just in case
         throw e;
     }
 }
@@ -74,4 +77,4 @@ var o = { x: [{ a: 42 }] }
 For convenience, a stringifed version of `path` is readily available as `pathStr`. It is the same as `e.path.join('.')`  except that it defaults to `.` (instead of the empty string) for top level values.
 
 ##### The `value` and `valueStr` properties
-The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:123>"some re..."` instead of `"some really really long string (...)"`.
+The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:30>"some re..."` instead of `"some really really long string"`.

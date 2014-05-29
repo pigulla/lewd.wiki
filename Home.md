@@ -3,7 +3,7 @@
 lewd is an intuitive and simple to use data validation library. It is inspired by Python's [voluptuous](https://github.com/alecthomas/voluptuous), blame them for the silly name.
 
 ### What does it do?
-It validates plain data, which typically comes from a call to `JSON.parse`. You can use it for other purposes but you need to be careful (see the following section).
+It validates plain data, which typically comes from a call to `JSON.parse`. You can use it for other sources but you need to be careful (see the following section).
 
 The purpose of this library is to do syntactic validation, i.e. to determine whether some value *looks* right. If the validator finds something that smells funny, it will throw an exception and tell you what the problem was and where it occurred.
 
@@ -12,11 +12,10 @@ You can think of lewd as a less powerful but much more concise and simpler to us
 ### What does it *not* do?
 lewd is not meant to validate your data semantically, so non-local validations that require cross-referencing other parts of the input data are not supported. For instance, validations like "the value of property x must be larger than the value of property y" are beyond the scope of lewd.
 
-Also, only primitive types, arrays and plain objects are validated. If you feed lewd anything else (for example date objects, regular expressions, or Objects with a non-empty prototype) it will probably behave unexpectedly or just break (although lewd tries its best to provide error messages that are actually helpful).
+Also, only primitive types, arrays and plain objects are validated. If you feed lewd anything else (for example date objects, regular expressions, or objects with a non-empty prototype) it will probably behave unexpectedly or just break (although lewd tries its best to provide error messages that are actually helpful).
 
 
 ### What does it look like?
-
 Let's assume you want to make sure an object contains the properties `x` (which must be a number) and `y` (which must be an array of strings). With lewd you can simply write:
 ```javascript
 var data = { x: 42, y: ['a', 42, 'b'] };
@@ -29,10 +28,10 @@ var validator = lewd({
 validator(data);
 ```
 
-You can also construct more complex validation structures. For instance, if you want to ensure a list only contains strings that start with "x" and  booleans (in any combination), you can do this:
+You can also construct more complex validation structures. For instance, if you want to ensure a list only contains strings that start with "1" and  booleans (in any combination), you can do this:
 
 ```javascript
-validator = lewd.array(lewd.some(lewd.all(String, /^x/), Boolean)),
+validator = lewd.array(lewd.some(lewd.all(String, /^1/), Boolean)),
 ```
 
 ## Installation
@@ -65,4 +64,4 @@ For a more complete overview please take a look at the [getting started](./Getti
 
 
 ## Contributing
-You found a bug, fixed a typo or came up with a cool new feature? Feel free to open issues or send pull requests and I'll merge them. Please make sure you add tests as needed and reference the issue number in your commit (please open one if necessary). Bonus points are awarded for not breaking any jshint rules.
+You found a bug, fixed a typo or came up with a cool new feature? Feel free to open issues or send pull requests and I'll do my best to merge them. Please make sure you add tests as needed and reference the issue number in your commit (please open one if necessary). Bonus points are awarded for not breaking any jshint rules.

@@ -25,10 +25,10 @@ Most conditions wrap values automatically so you don't have to do that yourself.
 ```javascript
 lewd.object({
     x: lewd(Number),
-    y: lewd.array(lewd.String(), lewd.null());
+    y: lewd.array(lewd.Number(), lewd.range({ max: 10 }));
 });
 ```
-Leveraging lewd's auto-wrap feature, this can be written much more concisely:
+Leveraging lewd's auto-wrap feature, this can be written more concisely:
 ```javascript
 lewd({
     x: Number,

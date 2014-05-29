@@ -44,12 +44,12 @@ Validates the following JSON data:
     "zip": 12345
 }
 ```
-You can not use lewd to validate that an entry either contains both `zip` and `city` or neither, this must be handled by your application.
+There is no concise way to use lewd to validate that an entry either contains both `zip` and `city` or neither, this should be handled by your application.
 
 ***
 
 ### Example: Book
-For clarity we split the definition up into smaller parts:
+For clarity and reusability you can split the definition up into smaller parts:
 ```javascript
 var positiveInt = lewd.all(lewd.integer(), lewd.range({ min: 1 })),
     chapter = lewd({
