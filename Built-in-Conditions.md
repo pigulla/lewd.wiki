@@ -222,18 +222,18 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
 Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k` and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys.
 
-##### Sanitization
-There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `sanitize` option. If set to true, all properties are silently removed where the key is either unexpected or did not validate successfully.
+##### Removing extra keys
+There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `removeExtra` option. If set to true, all properties are silently removed where the key is either unexpected or did not validate successfully.
 ```javascript
 data = { a: 1, b: '2', c: 3 };
 condition = lewd.object(
     { a: Number, b: String },
-    { sanitize: true }
+    { removeExtra: true }
 );
 
 // validation succeeds, data is now: { a: 1, b: '2' }
 ```
-When sanitization is enabled the object will effectively never fail validation (because any failed validation will simply cause the corresponding property to be removed). 
+When `removeExtra` is enabled the object will effectively never fail validation due to invalid or extraneous keys (because any failed validation will simply cause the corresponding property to be removed). 
 
 ##### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
@@ -272,6 +272,9 @@ condition(42);     // fails (it's a number, not a string)
 condition(' 42');  // fails (has a preceding whitespace)
 ```
 This condition only accepts primitive values, i.e. strings, numbers, booleans and null.
+
+##### Template data
+When a value does not match the message template can access the expected value via `${literal}` (and in human-readable form via `${literalStr}`).
 
 ### lewd.range
 Ensures that a value is within a certain numeric range.

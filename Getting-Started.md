@@ -48,7 +48,7 @@ These definitions can be nested as deeply as you want.
 ***
 
 ### Handling validation failures
-When a validator fails it throws an `ConditionValidationException` which you should catch and handle. These exceptions have a `message` property describing the nature of the error that occurred:
+When a validator fails it throws an `ConditionValidationException` which you should catch and handle. They have a `message` property describing the nature of the error that occurred:
 ```javascript
 try {
     lewd([String])(['a', 'b', 42, 'd']);
@@ -62,8 +62,7 @@ try {
     }
 }
 ```
-
-These exceptions also have the following properties you can utilize to construct more helpful messages to the user of your application:
+Also, you can utilize the following properties to construct more helpful messages to the user of your application:
 
 ##### The `path` and `pathStr` properties
 The `path` property contains the "path" from the root of the validated value to the item that actually caused the validation to fail. Each object and array adds a step by appending the name of the key or the index of the element to the path array, respectively. For top level values, i.e. values that are not contained in an array or object, the `path` array is empty. 
