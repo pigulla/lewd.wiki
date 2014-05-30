@@ -10,18 +10,18 @@ You can't. lewd is meant to do syntactic validation of your data, which can prac
 No, they can not - yet. This certainly is a useful feature and I am hoping to add it in one of the next releases. 
 
 #### Can I use lewd in a browser environment?
-No, lewd is currently only available as a Node.JS module. I'm not aware of any technical limitation that prevents it from running in a browser, I simply haven't gotten around to implementing it yet.
+No, lewd is currently only available as a Node.JS module. I'm not aware of any technical limitation that would prevent it from running in a browser, I simply haven't gotten around to setting up the build process yet.
 
 #### Are recursive definitions supported?
-No, they probably never will be. If you have documents of that complexity you should probably take a look at [json-schema](http://json-schema.org/).
+No, and they probably never will be. If you have documents of that complexity you should probably take a look at [json-schema](http://json-schema.org/).
 
-#### lewd() with an object and its options doesn't work!
+#### lewd() with an object and options doesn't work!
 If you are trying to do something like this:
 ```javascript
 lewd({ x: Number, y: String }, { byDefault: 'optional' });
 ```
 lewd will not interpret the second argument as options to the first but as two independent conditions (which is why you can write `lewd(String, Number)` to match either a string or a number).
-What you will have to do is use the object condition explicitly:
+What you will have to do is use the `object` condition explicitly:
 ```javascript
 lewd.object({ x: Number, y: String }, { byDefault: 'optional' });
 ```
