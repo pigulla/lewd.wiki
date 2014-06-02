@@ -8,6 +8,7 @@
  - [Specialized](./Conditions-Special)
 
 ###### [Shorthand Syntax](./Shorthand-Syntax)
+###### [Coercion](./Coercion)
 ###### [Custom Conditions](./Custom-Conditions)
 ###### [Error Messages](./Customizing-Error-Messages)
 ###### [Examples](./Examples)
