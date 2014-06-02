@@ -32,5 +32,5 @@ Validate the content of a value.
 
 ##### Specialized
 Specialized conditions for frequently needed validations.
-- [integer](./Conditions-Content#lewdinteger)
-- [isoDateTime](./Conditions-Content#lewdisodatetime)
+- [integer](./Conditions-Special#lewdinteger)
+- [isoDateTime](./Conditions-Special#lewdisodatetime)
