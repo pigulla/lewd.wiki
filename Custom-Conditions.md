@@ -1,5 +1,5 @@
 # Custom Conditions
-lewd can easily be extended with your own conditions by implementing a class that extends `lewd.Condition` (or `lewd.CoercableCondition`). Alternatively you can simply ask lewd to do the heavy lifting for you and pass a simple function to `lewd.custom`.
+lewd can easily be extended with your own conditions by implementing a class that extends `lewd.Condition` (or `lewd.CoercableCondition`). Alternatively you can simply ask lewd to do the heavy lifting for you and just pass a plain old function to `lewd.custom` (or to `lewd` directly using the [autowrap](./Shorthand-Syntax) feature).
  
 ### Implementing a custom condition class
 All you need to do in your subclass is to call the superclass constructor with the name of your condition and implement the generic `validate` method:
