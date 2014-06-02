@@ -1,7 +1,7 @@
-## Content Conditions
+# Content Conditions
 These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may implicitly cast the value to that type if needed (which you may or may not want).
 
-### lewd.len
+## lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
 
 ```javascript
@@ -18,10 +18,10 @@ There are four options available:
   - `minInclusive` (boolean): if `false`, do not allow the `min` value itself (defaults to `true`)
   - `maxInclusive` (boolean): if `false`, do not allow the `max` value itself (defaults to `true`)
 
-##### Template data
+#### Template data
 The config options are also available within the message template, e.g. via `${max}`.
 
-### lewd.literal
+## lewd.literal
 Ensures that a value matches the specified value *exactly*. The comparison is made using the `===` operator so be careful when using this with numbers.
 ```javascript
 condition = lewd.literal('42');
@@ -31,10 +31,10 @@ condition(' 42');  // fails (has a preceding whitespace)
 ```
 This condition only accepts primitive values, i.e. strings, numbers, booleans and null.
 
-##### Template data
+#### Template data
 When a value does not match the message template can access the expected value via `${literal}` (and in human-readable form via `${literalStr}`).
 
-### lewd.range
+## lewd.range
 Ensures that a value is within a certain numeric range.
 ```javascript
 condition = lewd.range({ min: 2 });
@@ -52,10 +52,10 @@ There are four options available:
 
 Remember that this condition will be evaluated using the `>` and `<` operators. Thus, it only makes sense to be used on numbers.
 
-##### Template data
+#### Template data
 The config options are also available within the message template, e.g. via `${max}`.
 
-### lewd.regex
+## lewd.regex
 Ensures that a value matches a given regular expression.
  
 ```javascript

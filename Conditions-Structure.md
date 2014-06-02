@@ -1,6 +1,6 @@
-## Structural Conditions
+# Structural Conditions
 
-### lewd.array
+## lewd.array
 Ensures that the value is an array and all its elements satisfy the given condition.
 
 ```javascript
@@ -18,7 +18,7 @@ lewd.array(String, Number);      // always fails, a value can only be of one typ
 ``` 
 If no parameter is given the behaviour is identical to that of `lewd.Array()`, i.e. it only requires the value to be an array and no restrictions are imposed on its values.
 
-### lewd.object
+## lewd.object
 Ensures that the value is an object with the specified keys and values. This is probably the most frequently used condition so it is explained in more detail.
 
 In its simplest form the object condition takes a single object as its argument. When asked to validate a value it will match that value's properties. Validation will fail if any properties are missing or unexpected:
@@ -30,14 +30,14 @@ condition({ x: 42, y: 'xyz' });             // fails (key 'z' missing)
 condition({ x: 42, y: 'x', z: 42, q: 0 });  // fails (key 'q' is unexpected)
 ```
 
-##### Allowing extra keys
+#### Allowing extra keys
 If you want to allow keys that are not explicitly specified you can set the `allowExtra` config option:
 ```javascript
 condition = lewd.object({ x: String }, { allowExtra: true });
 condition({ x: '', y: null });  // validates
 ```
 
-##### Optional and required keys
+#### Optional and required keys
 By default all specified keys are required. If you want to make certain keys optional you can mark them as such using `lewd.optional`:
 ```javascript
 condition = lewd.object({
@@ -57,7 +57,7 @@ lewd.object({ x: Number, y: lewd.optional(Boolean) }, { byDefault: 'required' })
 lewd.object({ x: lewd.required(Number), y: Boolean }, { byDefault: 'optional' });
 ```
 
-##### Validating keys and values generically
+#### Validating keys and values generically
 Sometimes you can't (or don't want to) explicitly list all valid keys or values. In these cases you can use the `keys` and `values` config options, respectively. They accept any condition and are applied to all keys or values that are not otherwise specified:
 ```javascript
 condition = lewd.object({ x: String }, { keys: /^[a-z]+$/, values: Number });
@@ -73,7 +73,7 @@ condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
 Obviously, doing so means you can't put any conditions on the actual keys `$k` and `$v`. If you specify both `$k` and the `keys` option (or `$v` and the `values` option) the option takes precedence and `$k` and/or `$v` are treated as regular keys.
 
-##### Removing extra keys
+#### Removing extra keys
 There are cases where you want to make sure the object you're working with does not have any unexpected keys, but you don't want the validation to fail because of them. This can be achieved by setting the `removeExtra` option. If set to true, all properties are silently removed where the key is either unexpected or did not validate successfully.
 ```javascript
 data = { a: 1, b: '2', c: 3 };
@@ -86,5 +86,14 @@ condition = lewd.object(
 ```
 When `removeExtra` is enabled the object will effectively never fail validation due to invalid or extraneous keys (because any failed validation will simply cause the corresponding property to be removed). 
 
-##### Template data
+#### Default values
+For optional properties a default value can be provided via `.default(value)´ that will be substituted if the property is missing:
+```javascript
+condition = lewd.object({
+    a: lewd(Number).optional().default(42)
+});
+```
+Two things are important to notice here. First, in order for the default value to be applied the corresponding property must be marked as optional. Second, the default value will still be validated so make sure it does.
+
+#### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
