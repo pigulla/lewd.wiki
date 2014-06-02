@@ -4,7 +4,7 @@
  - [Logical](./Conditions-Logic)
  - [Structural](./Conditions-Structure)
  - [Content](./Conditions-Content)
- - [Special](./Conditions-Special)
+ - [Specialized](./Conditions-Special)
 
 ###### [Shorthand Syntax](./Shorthand-Syntax)
 ###### [Custom Conditions](./Custom-Conditions)
