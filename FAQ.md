@@ -6,9 +6,6 @@
 #### How can I do asynchronous validation?
 You can't. lewd is meant to do syntactic validation of your data, which can practically always be done synchronously. Support of asynchronous conditions is something I would like to add at some point, but there are no concrete plans as of now.
 
-#### Can conditions coerce values?
-No, they can not - yet. This certainly is a useful feature and I am hoping to add it in one of the next releases. 
-
 #### Can I use lewd in a browser environment?
 No, lewd is currently only available as a Node.JS module. I'm not aware of any technical limitation that would prevent it from running in a browser, I simply haven't gotten around to setting up the build process yet.
 
