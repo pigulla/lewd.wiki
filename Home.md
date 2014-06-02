@@ -1,5 +1,5 @@
 # lewd
-lewd is an intuitive and simple to use data validation library inspired by Python's [voluptuous](https://github.com/alecthomas/voluptuous).
+> lewd is an intuitive and simple to use data validation library inspired by Python's [voluptuous](https://github.com/alecthomas/voluptuous).
 
 ### What does it do?
 It validates plain data, which typically comes from a call to `JSON.parse`. You can use it for other sources but you need to be careful (see the following section).
