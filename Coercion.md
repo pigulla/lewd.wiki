@@ -21,6 +21,8 @@ var coercingCondition = lewd(Boolean).coerce();
 Keep in mind that not all conditions support coercion.
 
 ### A word of caution
-Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, trying to coerce it into something it is not is putting the cart before the horse. This is why lewd only supports coercion for a small selection of conditions where the conversion can be done safely.
+Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, coercing a value into something it is not is putting the cart before the horse. This is why only a few built-in conditions support coercion, namely those where it can be done safely.
 
-That being said, there are many good reasons to use coercion and you can oftentimes simplify your application logic by having these conversion happen behind the curtains. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation library.
+Generally speaking, coercion should only be used on values you know are valid to convert them into something more convenient - the [`lewd.isoDateTime`](./Conditions-Special#lewdisodatetime) is a good example of this. It is because of this reasoning that there is no string-to-number coercion for the `lewd.Number` condition, the key question being "what constitutes a valid number"? Is `"+42"` valid even though it could not be the result of a JavaScript number-to-string conversion (which would drop the plus sign)? What about `"1.7e3"` or `"100,42"`? It was a deliberate decision not to open this can of worms.
+
+That being said, there are many good reasons to use coercion and you can oftentimes simplify your application logic by having these conversion happen behind the curtains. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation library. Use your best judgement.
