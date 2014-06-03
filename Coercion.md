@@ -23,4 +23,4 @@ Keep in mind that not all conditions support coercion.
 ### A word of caution
 Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, trying to coerce it into something it is not is putting the cart before the horse. This is why lewd only supports coercion for a small selection of conditions where the conversion can be done safely.
 
-That being said, there are many good reasons to use coercion and you can oftentimes simplify your application logic by having these conversion happen behind the curtains. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation framework.
+That being said, there are many good reasons to use coercion and you can oftentimes simplify your application logic by having these conversion happen behind the curtains. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation library.
