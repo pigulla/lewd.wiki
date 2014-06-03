@@ -27,7 +27,7 @@ lewd.object({
     firstName: lewd.required(String),
     lastName: lewd.required(String),
     title: lewd('Mr', 'Mrs'),
-    dob: lewd.isoDateTime(),
+    dob: lewd.isoDateTime().coerce(),
     city: String,
     zip: lewd.all(Number, lewd.range({ min: 1000, max: 99999 })),
     street: String
@@ -40,6 +40,7 @@ Validates the following JSON data:
 {
     "firstName": "Foo",
     "lastName": "Bar",
+    "dob": "1977-06-25T00:00:00.000Z",  // this will get transformed into a Date object
     "title": "Mr",
     "zip": 12345
 }

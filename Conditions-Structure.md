@@ -87,7 +87,7 @@ condition = lewd.object(
 When `removeExtra` is enabled the object will effectively never fail validation due to invalid or extraneous keys (because any failed validation will simply cause the corresponding property to be removed). 
 
 #### Default values
-For optional properties a default value can be provided via `.default(value)´ that will be substituted if the property is missing:
+For optional properties a default value can be provided via `.default(value)` that will be substituted if the property is missing:
 ```javascript
 condition = lewd.object({
     a: lewd(Number).optional().default(42)
