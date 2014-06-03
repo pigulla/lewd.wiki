@@ -1,13 +1,12 @@
 # Coercion
 Sometimes you don't want to be quite so strict on your validation constraints, for instance because you need to be backward compatible or because you really don't care that a value is *exactly* right as long as you can continue working with it. In these circumstances lewd's coercion feature can help you.
 
-"coercion" in this context means taking the input and transforming into into some other value, oftentimes changing its data type in the process. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation framework.
+"coercion" in this context means taking the input and transforming into into some other value, oftentimes changing its data type in the process. 
 
 ### Conditions that support coercion
 The following condition come with coercion support:
 
  - [`lewd.Boolean`](./Conditions-Type#lewdboolean)
- - [`lewd.Number`](./Conditions-Type#lewdnumber)
  - [`lewd.String`](./Conditions-Type#lewdstring)
  - [`lewd.integer`](./Conditions-Special#lewdinteger)
  - [`lewd.isoDateTime`](./Conditions-Special#lewdisodatetime)
@@ -20,3 +19,8 @@ To enable coercion for a condition simply call `.coerce()`:
 var coercingCondition = lewd(Boolean).coerce();
 ```
 Keep in mind that not all conditions support coercion.
+
+### A word of caution
+Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, trying to coerce it into something it is not is putting the cart before the horse. This is why lewd only supports coercion for a small selection of conditions where the conversion can be done safely.
+
+That being said, there are many good reasons to use coercion and you can oftentimes simplify your application logic by having these conversion happen behind the curtains. While in theory you can perform any transformation you can think of it is considered good practice not to hide too much magic inside a validation framework.

@@ -35,8 +35,6 @@ Ensure that a value is of type `number`.
 lewd.Number()(42.13);  // validates successfully
 lewd.Number()('42');   // fails
 ```
-##### Coercion
-This condition supports coercion. When enabled it will convert strings that match the regular expression `^-?\d+(\.\d+)?$` to numbers.
 
 ## lewd.Object
 Ensure that a value is of type `object`. 
