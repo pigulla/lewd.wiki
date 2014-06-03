@@ -90,10 +90,10 @@ When `removeExtra` is enabled the object will effectively never fail validation 
 For optional properties a default value can be provided via `.default(value)` that will be substituted if the property is missing:
 ```javascript
 condition = lewd.object({
-    a: lewd(Number).optional().default(42)
+    a: lewd(Number).default(42)
 });
 ```
-Two things are important to notice here. First, in order for the default value to be applied the corresponding property must be marked as optional. Second, the default value will still be validated so make sure it does.
+Two things are important to notice here. First, setting default value automatically marks the property as optional. You can override this by calling `.required()` *after* setting the default, but that really wouldn't make much sense. Secondly, the default value will still be validated like any other, so make sure it satisfies the corresponding condition.
 
 #### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
