@@ -44,4 +44,4 @@ lewd({
     name: lewd.String
 });
 ```
-For consistency this also works for type conditions, although it really isn't needed since you can just pass in the the corresponding type constructor directly (see the table above).
+Note, however, that if you do so you can't chain calls like `optional()` or `default()`. For consistency this also works for type conditions, although it really isn't needed since you can just pass in the the corresponding type constructor directly (see the table above).
