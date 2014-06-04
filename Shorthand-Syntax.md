@@ -35,3 +35,13 @@ lewd({
     y: [Number, lewd.range({ max: 10 })]
 });
 ```
+
+In fact, conditions that take no parameters can even be used without actually invoking them:
+```javascript
+lewd({
+    count: lewd.integer,
+    date: lewd.isoDateTime,
+    name: lewd.String
+});
+```
+For consistency this also works for type conditions, although it really isn't needed since you can just pass in the the corresponding type constructor directly (see the table above).
