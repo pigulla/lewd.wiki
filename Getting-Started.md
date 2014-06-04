@@ -17,7 +17,7 @@ validator(42);
 Take a look at the [shorthand syntax](./Shorthand-Syntax) page to see all the ways how the lewd function can be utilized.
 
 ### Validating Arrays
-The simplest way to validate arrays is to invoke `lewd` with an array containing one or more conditions that need to be satisfied. For instance, if you want to make sure an array contains only numbers you can do:
+The simplest way to validate arrays is to invoke lewd with an array containing one or more conditions that need to be satisfied. For instance, if you want to make sure an array contains only numbers you can do:
 ```javascript
 validator = lewd([Number]);
 ```
@@ -29,13 +29,12 @@ validator = lewd([
     lewd.range({ min: 1, max: 7 }
 ]);
 ```
-Side Note: This differs from voluptuous in that the expressions inside the array are `and`ed instead of `or`ed.
+**Side Note**: This differs from voluptuous in that the expressions inside the array are `and`ed instead of `or`ed.
 
 ### Validating Objects
-In most cases you will want to define objects with properties, some of which will be optional. You can express these structures in lewd like this:
+In most cases you will want to define objects with properties, some of which will be optional. You can express these structures like this:
 ```javascript
-var lewd = require('lewd');
-var validator = lewd({
+validator = lewd({
     name: String,
     age: lewd.optional(Number),
     sex: lewd.some('male', 'female').optional()
