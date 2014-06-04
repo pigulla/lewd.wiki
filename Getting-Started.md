@@ -17,33 +17,31 @@ validator(42);
 Take a look at the [shorthand syntax](./Shorthand-Syntax) page to see all the ways how the lewd function can be utilized.
 
 ### Validating Arrays
-The simplest way to validate arrays is to invoke `lewd` with an array containing a list of acceptable conditions. For instance, if you want to make sure an array contains only numbers you can do:
+The simplest way to validate arrays is to invoke `lewd` with an array containing one or more conditions that need to be satisfied. For instance, if you want to make sure an array contains only numbers you can do:
 ```javascript
 validator = lewd([Number]);
 ```
 
-You can of course also use more interesting conditions:
+To limit these numbers to the interval [1;7] just add a `range` condition to the list:
 ```javascript
-// make sure an array only contains numbers between 1 and 5 or 8 and 12
 validator = lewd([
     Number,
-    lewd.range({ min: 1, max: 5 },
-    lewd.range({ min: 8, max: 12 }
+    lewd.range({ min: 1, max: 7 }
 ]);
 ```
-The elements of the definition array are interpreted as conditions, which must all be satisfied.
+Side Note: This differs from voluptuous in that the expressions inside the array are `and`ed instead of `or`ed.
 
 ### Validating Objects
-In most cases you will want to define objects with properties, some of which will oftentimes be optional You can express these structures in lewd like this:
+In most cases you will want to define objects with properties, some of which will be optional. You can express these structures in lewd like this:
 ```javascript
 var lewd = require('lewd');
 var validator = lewd({
     name: String,
     age: lewd.optional(Number),
-    sex: lewd.optional('male', 'female')
+    sex: lewd.some('male', 'female').optional()
 });
 ```
-These definitions can be nested as deeply as you want.
+The notations `lewd.optional(condition)` and `condition.optional()` are equivalent and you can chose whichever you like. In order to keep things easy to read it's probably better not to mix the two. 
 
 ***
 
@@ -62,7 +60,7 @@ try {
     }
 }
 ```
-Also, you can utilize the following properties to construct more helpful messages to the user of your application:
+Also, you can utilize the following properties to construct more helpful messages for the user of your application:
 
 ##### The `path` and `pathStr` properties
 The `path` property contains the "path" from the root of the validated value to the item that actually caused the validation to fail. Each object and array adds a step by appending the name of the key or the index of the element to the path array, respectively. For top level values, i.e. values that are not contained in an array or object, the `path` array is empty. 
