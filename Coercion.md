@@ -20,6 +20,17 @@ var coercingCondition = lewd(Boolean).coerce();
 ```
 Keep in mind that not all conditions support coercion.
 
+### Order matters with coercion
+Unlike other conditions, those that do coercion manipulate the data they operate on. An important implication of this is that now the order in which conditions are evaluated matters. Consider the following example:
+```javascript
+var cond1 = lewd.all(lewd.unique, [lewd.integer().coerce()]),
+    cond2 = lewd.all([lewd.integer().coerce()], lewd.unique);
+    
+cond1([42.13, 42]);  // validates
+cond2([42.13, 42]);  // fails
+```
+In the first case, the array is checked for uniqueness *before* its elements are transformed into integers. In the second case the check is done afterwards.
+
 ### A word of caution
 Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, coercing a value into something it is not is putting the cart before the horse. This is why only a few built-in conditions support coercion, specifically those where it can be done safely.
 
