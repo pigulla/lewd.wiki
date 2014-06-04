@@ -3,7 +3,6 @@ These conditions take a closer look at the values themselves. They usually requi
 
 ## lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
-
 ```javascript
 condition = lewd.len({ max: 3 });
 condition([1, 2, 3]);  // validates successfully
@@ -57,11 +56,24 @@ The config options are also available within the message template, e.g. via `${m
 
 ## lewd.regex
 Ensures that a value matches a given regular expression.
- 
 ```javascript
 condition = lewd.regex(/^[A-Z]/);
 condition('Hello!');  // validates successfully
 condition('hello!');  // fails
 ```
-     
-Remember that any value validated by this condition will automatically be cast to a string. Thus, it only really makes sense to be used on strings or numbers.
+Remember that any value validated by this condition will automatically be cast to a string. Thus, it only really makes sense to be used on strings and possibly numbers.
+
+#### Template data
+The regular expression is available within the message template via `${regex}`.
+
+## lewd.unique
+Ensures that a value is an array and does not contain duplicate values.
+```javascript
+condition = lewd.unique();
+condition([1, '1']);  // validates successfully
+condition([1, 1]);    // fails
+```
+This condition will ignore any objects or arrays it encounters, so `lewd.unique()([1], [1])` will validate since it is essentially treated as an empty array. 
+
+#### Template data
+When a value is not unique the message template can access it via `${duplicate}` (and in human-readable form via `${duplicateStr}`).

@@ -29,6 +29,7 @@ Validate the content of a value.
 - [literal](./Conditions-Content#lewdliteral)
 - [range](./Conditions-Content#lewdrange)
 - [regex](./Conditions-Content#lewdregex)
+- [unique](./Conditions-Content#lewdunique)
 
 ##### Specialized
 Specialized conditions for frequently needed validations.
