@@ -73,4 +73,4 @@ var o = { x: [{ a: 42 }] }
 For convenience, a stringifed version of `path` is readily available as `pathStr`. It is the same as `e.path.join('.')`  except that it defaults to `.` (instead of the empty string) for top level values.
 
 ##### The `value` and `valueStr` properties
-The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:30>"some re..."` instead of `"some really really long string"`.
+The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property instead, which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:30>"some re..."` instead of `"some really really long string"`.

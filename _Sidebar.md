@@ -10,6 +10,6 @@
 ###### [Shorthand Syntax](./Shorthand-Syntax)
 ###### [Coercion](./Coercion)
 ###### [Custom Conditions](./Custom-Conditions)
-###### [Error Messages](./Customizing-Error-Messages)
+###### [Error Messages](./Error-Messages)
 ###### [Examples](./Examples)
 ###### [FAQ](./FAQ)

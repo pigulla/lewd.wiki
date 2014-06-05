@@ -21,7 +21,7 @@ If no parameter is given the behaviour is identical to that of `lewd.Array()`, i
 ## lewd.object
 Ensures that the value is an object with the specified keys and values. This is probably the most frequently used condition so it is explained in more detail.
 
-In its simplest form the object condition takes a single object as its argument. When asked to validate a value it will match that value's properties. Validation will fail if any properties are missing or unexpected:
+In its simplest form the condition takes a single object as its argument. When asked to validate a value it will compare its properties and fail if any of them are missing or unexpected:
 
 ```javascript
 condition = lewd.object({ x: Number, y: /^x/, z: undefined });
@@ -65,9 +65,9 @@ condition({ x: '', y: 42, z: 0 });  // validates
 condition({ x: '', y: '42' });      // fails (the value '42' is not a number)
 condition({ x: '', Y: 42 });        // fails (42 does not match the regular expression)
 ```
-If you specify the `keys` or `values` option, `allowExtra` automatically defaults to `true`.
+If you specify the `keys` or `values` option, `allowExtra` automatically defaults to true.
 
-You can also use a shortcut notation and specify the keys and values conditions inside the object itself using the special keys `$k` and `$v`:
+You can also use a shortcut notation and specify the keys and values conditions inside the object itself using the special properties `$k` and `$v`:
 ```javascript
 condition = lewd.object({ $k: /^[a-z]+$/, $v: Number, x: String });
 ```
@@ -93,7 +93,7 @@ condition = lewd.object({
     a: lewd(Number).default(42)
 });
 ```
-Two things are important to notice here. First, setting default value automatically marks the property as optional. You can override this by calling `.required()` *after* setting the default, but that really wouldn't make much sense. Secondly, the default value will still be validated like any other, so make sure it satisfies the corresponding condition.
+Two things are important to note here. First, setting a default value automatically marks the property as optional. You can override this by calling `.required()` afterwards, essentially voiding the default. Secondly, the default value will still be validated like any other, so make sure it satisfies the corresponding condition.
 
 #### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.

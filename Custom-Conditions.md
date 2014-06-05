@@ -1,5 +1,5 @@
 # Custom Conditions
-lewd can easily be extended with your own conditions by implementing a class that extends `lewd.Condition` (or `lewd.CoercableCondition`). Alternatively you can simply ask lewd to do the heavy lifting for you and just pass a plain old function to `lewd.custom` (or to `lewd` directly using the [autowrap](./Shorthand-Syntax) feature).
+lewd can easily be extended with your own conditions by implementing a class that extends `lewd.Condition`. Alternatively you can simply ask lewd to do the heavy lifting for you and just pass a plain old function to `lewd.custom` (or to `lewd` directly making use of its [autowrap](./Shorthand-Syntax) feature).
  
 ## Implementing a custom condition class
 All you need to do in your subclass is to call the superclass constructor with the name of your condition and implement the generic `validate` method:
@@ -25,6 +25,7 @@ MyCondition.prototype.validate = function (value, path) {
 
 module.exports = MyCondition;
 ```
+Please make sure you return the input value in your `validate` method.
 
 Your application will then look something like this:
 ```javascript
@@ -36,10 +37,14 @@ var condition = lewd(myCondition);
 ```
 
 ## Custom conditions with coercion
-If you wish to support coercion for your condition you need to first set `this.supportsCoercion` in the constructor and then, in the validation function, check whether `this.coerce` is set and take the appropriate actions.
+If you wish to support coercion for your condition you need to set `this.supportsCoercion` in the constructor (if you don't, lewd will throw an exception when you try to enable coercion). Then, in the validation function, check whether `this.coerce` is set and take the appropriate actions.
   
 Consider the following example which implements a condition that accepts booleans and additionally coerces the strings `"true"` and `"false"` to their respective boolean values:
 ```javascript
+// File MyCondition.js
+var util = require('util'),
+    lewd = require('lewd');
+
 function MyCoercableCondition() {
     lewd.Condition.call(this, 'MyCoercableCondition');
     this.supportsCoercion = true;
@@ -60,6 +65,8 @@ MyCoercableCondition.prototype.validate = function (value, path) {
     
     this.reject(value, path, 'No can do, sir.');
 };
+
+module.exports = MyCoercableCondition;
 ``` 
 
 
@@ -117,7 +124,7 @@ lewd(function (value, path) {
 Note that throwing the exception manually will bypass the custom error mechanism, so using `this.reject` is the preferred way. lewd will ignore any other type of exception and let it bubble up to your application.
 
 #### Returning `false`
-If you return the boolean value `false` form your function, lewd will interpret it as a validation failure and generate a default error message.
+If you return the boolean value `false` from your function, lewd will interpret it as a validation failure and use a default error message.
 
 #### Returning the error message directly
 Any string returned from your function is interpreted as the validation having failed, and the string will be used as its error message.

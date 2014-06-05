@@ -1,5 +1,5 @@
-# Customized Error Messages
-When a condition fails it throws an exception with a detailed error message describing why and were the validation failed. You can provide a custom error message by calling a condition's `because` method:
+# Error Messages
+When a condition fails it throws an exception with a detailed error message describing why and were the problem occurred. You can provide a custom error message by calling a condition's `because` method:
 ```javascript
 var condition = lewd(String).because('must be a string');
 condition(42);  // throws an exception with the above message
@@ -9,8 +9,10 @@ Custom error messages are usually not necessary for simple conditions. However, 
 ```javascript
 lewd.all(
     Number,
-    lewd.range({ min: 0, max: 5 }),
-    lewd.range({ min: 10, max: 20 }
+    lewd.some(
+        lewd.range({ min: 0, max: 5 }),
+        lewd.range({ min: 10, max: 20 }
+    )
 ).because('must be a number between 0 and 5 or 10 and 20');
 ```
 ### Templating
