@@ -115,11 +115,11 @@ lewd.url(options)('http://www.example.com');    // fails
 ## lewd.uuid
 Ensures that a value is a string representing a syntactically valid UUID. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isUUID` function.
 ```javascript
-condition = lewd.uuid();      // accept any UUID
-condition = lewd.uuid('all);  // accept any UUID
-condition = lewd.uuid(3);     // accept v3 UUIDs only
-condition = lewd.uuid(4);     // accept v4 UUIDs only
-condition = lewd.uuid(5);     // accept v5 UUIDs only
+condition = lewd.uuid();       // accept any UUID
+condition = lewd.uuid('all');  // accept any UUID
+condition = lewd.uuid(3);      // accept v3 UUIDs only
+condition = lewd.uuid(4);      // accept v4 UUIDs only
+condition = lewd.uuid(5);      // accept v5 UUIDs only
 
 lewd.uuid()('A987FBC9-4BED-3078-CF07-9141BA07C9F3');  // validates successfully
 lewd.uuid()('hello world');                           // fails
