@@ -59,7 +59,7 @@ In the examples you will frequently see these two steps combined:
 ```javascript
 lewd.Boolean()('not a boolean');  // validation will fail
 ```
-For a more complete overview please take a look at the [getting started](./Getting-Started) and the [example](./Examples) pages as well as the [list of built-in conditions](./Built-in-Conditions).
+For a more complete overview please take a look at the [getting started](./Getting-Started) and the [example](./Examples) pages as well as the [list of built-in conditions](./Conditions).
 
 
 ## Contributing

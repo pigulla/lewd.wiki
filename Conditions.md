@@ -22,14 +22,20 @@ Combine or transform an existing condition.
 Validate the structure of a value.
 - [array](./Conditions-Structure#lewdarray)
 - [object](./Conditions-Structure#lewdobject)
+- [unique](./Conditions-Structure#lewdunique)
 
 ##### Content
 Validate the content of a value.
+- [creditcard](./Conditions-Content#lewdcreditcard)
+- [email](./Conditions-Content#lewdemail)
+- [ip](./Conditions-Content#lewdip)
+- [isbn](./Conditions-Content#lewdisbn)
 - [len](./Conditions-Content#lewdlen)
 - [literal](./Conditions-Content#lewdliteral)
 - [range](./Conditions-Content#lewdrange)
 - [regex](./Conditions-Content#lewdregex)
-- [unique](./Conditions-Content#lewdunique)
+- [url](./Conditions-Content#lewdurl)
+- [uuid](./Conditions-Content#lewduuid)
 
 ##### Specialized
 Specialized conditions for frequently needed validations.

@@ -97,3 +97,15 @@ Two things are important to note here. First, setting a default value automatica
 
 #### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
+
+## lewd.unique
+Ensures that a value is an array and does not contain duplicate values.
+```javascript
+condition = lewd.unique();
+condition([1, '1']);  // validates successfully
+condition([1, 1]);    // fails
+```
+This condition will ignore any objects or arrays it encounters, so `lewd.unique()([1], [1])` will validate since it is essentially treated as an empty array. 
+
+#### Template data
+When a value is not unique the message template can access it via `${duplicate}` (and in human-readable form via `${duplicateStr}`).

@@ -1,5 +1,43 @@
+Condition wrappers for [validator.js](https://github.com/chriso/validator.js) functions.
+
 # Content Conditions
 These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may implicitly cast the value to that type if needed (which you may or may not want).
+
+## lewd.creditcard
+Ensures that a value is a string representing a syntactically valid credit card number. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isCreditCard` function.
+```javascript
+condition = lewd.creditcard();
+lewd.creditcard()('4716-2210-5188-5662');  // validates successfully
+lewd.creditcard()('5398228707871528');     // fails
+```
+
+## lewd.email
+Ensures that a value is a string representing a syntactically valid email address. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isEmail` function.
+```javascript
+condition = lewd.email();
+lewd.email()('foo@bar.com');  // validates successfully
+lewd.email()('email@');       // fails
+```
+
+## lewd.ip
+Ensures that a value is a string representing a syntactically valid v4 or v6 ip address. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isIP` function.
+```javascript
+condition = lewd.ip();    // accept either v4 or v6 addresses
+condition = lewd.ip(4);   // accept v4 addresses only
+condition = lewd.ip(6);   // accept v6 addresses only
+lewd.ip(4)('127.0.0.1');  // validates successfully
+lewd.ip(6)('127.0.0.1');  // fails
+```
+
+## lewd.isbn
+Ensures that a value is a string representing a syntactically valid ISBN number. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isISBN` function.
+```javascript
+condition = lewd.isbn();         // accept either v10 or v13 number
+condition = lewd.isbn(10);       // accept v10 numbers only
+condition = lewd.isbn(13);       // accept v13 numbers only
+lewd.isbn(10)('3-401-01319-X');  // validates successfully
+lewd.isbn(13)('3-8362-2119-5');  // fails
+```
 
 ## lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
@@ -66,14 +104,23 @@ Remember that any value validated by this condition will automatically be cast t
 #### Template data
 The regular expression is available within the message template via `${regex}`.
 
-## lewd.unique
-Ensures that a value is an array and does not contain duplicate values.
+## lewd.url
+Ensures that a value is a string representing a syntactically valid URL. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isURL` function. Check their documentation for the available options.
 ```javascript
-condition = lewd.unique();
-condition([1, '1']);  // validates successfully
-condition([1, 1]);    // fails
+options = { protocols: ['telnet'] };
+lewd.url(options)('telnet://www.example.com');  // validates successfully
+lewd.url(options)('http://www.example.com');    // fails
 ```
-This condition will ignore any objects or arrays it encounters, so `lewd.unique()([1], [1])` will validate since it is essentially treated as an empty array. 
 
-#### Template data
-When a value is not unique the message template can access it via `${duplicate}` (and in human-readable form via `${duplicateStr}`).
+## lewd.uuid
+Ensures that a value is a string representing a syntactically valid UUID. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isUUID` function.
+```javascript
+condition = lewd.uuid();      // accept any UUID
+condition = lewd.uuid('all);  // accept any UUID
+condition = lewd.uuid(3);     // accept v3 UUIDs only
+condition = lewd.uuid(4);     // accept v4 UUIDs only
+condition = lewd.uuid(5);     // accept v5 UUIDs only
+
+lewd.uuid()('A987FBC9-4BED-3078-CF07-9141BA07C9F3');  // validates successfully
+lewd.uuid()('hello world');                           // fails
+```

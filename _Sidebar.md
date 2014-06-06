@@ -1,6 +1,6 @@
 ###### [Overview](./Home)
 ###### [Getting Started](./Getting-Started)
-###### [Conditions](./Built-in-Conditions)
+###### [Conditions](./Conditions)
  - [Type](./Conditions-Type)
  - [Logical](./Conditions-Logic)
  - [Structural](./Conditions-Structure)
