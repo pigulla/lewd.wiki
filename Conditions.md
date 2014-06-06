@@ -1,7 +1,7 @@
 # Built-in Conditions
 lewd comes with a variety of built-in conditions:
 
-##### Type
+#### Type
 Validate the type of a value only.
 - [Array](./Conditions-Type#lewdarray)
 - [Boolean](./Conditions-Type#lewdboolean)
@@ -11,20 +11,20 @@ Validate the type of a value only.
 - [String](./Conditions-Type#lewdstring)
 - [undefined](./Conditions-Type#lewdundefined)
 
-##### Logic
-Combine or transform an existing condition.
+#### Logic
+Combine or transform one or more existing condition(s).
  - [all](./Conditions-Logic#lewdall)
  - [none](./Conditions-Logic#lewdnone)
  - [not](./Conditions-Logic#lewdnot)
  - [some](./Conditions-Logic#lewdsome)
 
-##### Structure
+#### Structure
 Validate the structure of a value.
 - [array](./Conditions-Structure#lewdarray)
 - [object](./Conditions-Structure#lewdobject)
 - [unique](./Conditions-Structure#lewdunique)
 
-##### Content
+#### Content
 Validate the content of a value.
 - [creditcard](./Conditions-Content#lewdcreditcard)
 - [email](./Conditions-Content#lewdemail)
@@ -37,7 +37,7 @@ Validate the content of a value.
 - [url](./Conditions-Content#lewdurl)
 - [uuid](./Conditions-Content#lewduuid)
 
-##### Specialized
+#### Specialized
 Specialized conditions for frequently needed validations.
 - [integer](./Conditions-Special#lewdinteger)
 - [isoDateTime](./Conditions-Special#lewdisodatetime)
