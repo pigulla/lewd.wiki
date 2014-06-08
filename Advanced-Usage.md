@@ -21,7 +21,7 @@ family = lewd({
 This pattern allows you to define reoccurring conditions in one place and use them wherever and how often you need.
 
 ## Retrieving conditions by name
-Usually you only need to hold on to the topmost condition. However, in some circumstances it may be necessary to change properties of a nested condition. One way of doing this us explicitly assigning the condition to a variable:
+Usually you only need to hold on to the topmost condition. However, in some circumstances it may be necessary to change properties of a nested condition. One way of doing this is explicitly assigning the condition to a variable as shown in the section above:
 ```javascript
 age = lewd.optional(Number);
 person = lewd({
@@ -40,7 +40,7 @@ person = lewd({
     age: lewd(Number).optional().as('age')
 });
 
-// and access it like so:
+// and access it like so
 person.get('age').required();
 ``` 
 In the example above the condition happens to have the same name as the property it was describing. There was no necessity for that, you can give it any name you want and the `get` function simply returns the first matching condition it finds (or `null` if there is no match).
@@ -71,7 +71,7 @@ condition.find('myCondition');
 ```
 
 #### Example
-A real-world example where the feature described above comes in very handy is the definition of a data structures for your typical REST entity. When manipulating an entity you typically want the `id` field to be present, whereas you do not want it to be set when creating a new entity:
+A real-world example where the feature described above comes in very handy is the definition data structures for REST entities. When manipulating an entity you typically want the `id` field to be present, whereas you do not want it to be set when creating a new entity:
 ```javascript
 entityCond = lewd({
     id: lewd.integer().as('id-prop'),
@@ -88,13 +88,13 @@ entityCond(data);
 ```
 
 ## Validating related values
-In practice it oftentimes not sufficient to only validate an object's properties individually but look at them in combination instead. There is no built-in mechanism for this in lewd but you can easily implement it using [custom conditions](./Custom-Conditions):
+In practice it is oftentimes not sufficient to only validate an object's properties individually but look at them in combination instead. There is no built-in mechanism for this in lewd but you can easily implement it using [custom conditions](./Custom-Conditions):
 ```javascript
 condition = lewd.all({
     min: Number,
     max: Number
 }, function (value) {
-    return value.min <= value.max;
+    return value.min <= value.max ? 'min must be smaller than max' : true;
 });
 ```
 In order for this to function properly you should make sure the value you are validating meets all the implicit assumptions your custom function makes. In the case above, the first condition ensures that `value` actually has a `min` and `max` property and that both are numbers.

@@ -11,7 +11,7 @@ You can think of lewd as a less powerful but much more concise and simpler to us
 ### What does it *not* do?
 lewd is not meant to validate your data semantically, so there is no explicit support for non-local validations that require cross-referencing other parts of the input data. For simple situations like "the value of property x must be larger than the value of property y" this is [not a problem](./Advanced-Usage#validating-related-values). However, more complex validations such as "if property x is a string, then property y must be a number" should probably be handled by your application.
 
-Also, only primitive types, arrays and plain objects are validated. If you feed lewd anything else (for example date objects, regular expressions, or objects with a non-empty prototype) it may behave unexpectedly or just break (although lewd tries its best to provide error messages that are actually helpful).
+Also, only native JSON types are validated, namely strings, numbers, booleans, null, and arrays and objects are validated. If you feed lewd anything else (for example date objects, regular expressions, or objects with a non-empty prototype) it may behave unexpectedly or even break (although lewd tries its best to provide error messages that are actually helpful).
 
 
 ### What does it look like?
