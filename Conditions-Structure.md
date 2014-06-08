@@ -48,6 +48,7 @@ condition({ x: 42 });            // validates
 condition({ x: 42, y: true });   // validates
 condition({ x: 42, z: false });  // fails (key 'z' is unexpected)
 ```
+You can also explicitly forbid keys with the `forbidden` function, so you could write `lewd.Number().forbidden()`. In most cases you will have no need to do this, but there are [situations ](./Advanced-Usage#example) where it can be useful. 
 
 In cases where the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
 ```javascript

@@ -1,5 +1,3 @@
-Condition wrappers for [validator.js](https://github.com/chriso/validator.js) functions.
-
 # Content Conditions
 These conditions take a closer look at the values themselves. They usually require the value to be of a certain type and may implicitly cast the value to that type if needed (which you may or may not want).
 
