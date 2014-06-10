@@ -15,6 +15,13 @@ lewd.all(
     )
 ).because('must be a number between 0 and 5 or 10 and 20');
 ```
+
+To reset a condition to using its default messages, simply invoke `because` without arguments:
+```javascript
+// Reset to the default message
+condition.because();
+```
+
 ### Templating
 The message text can contain placeholders to insert parts of the original error. Besides condition-specific variables you can also use the following:
 
