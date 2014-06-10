@@ -1,7 +1,7 @@
 # FAQ
 
-#### Why not simply use node-validator?
-[node-validator](https://github.com/chriso/validator.js) is a great library but it scratches a different itch. It only works with strings, which is great for URLs and query parameters but doesn't really help you validating the JSON payload of your run-of-the-mill AJAX request.
+#### Why not simply use validator.js?
+[validator.js](https://github.com/chriso/validator.js) is a great library but it scratches a different itch. It only works with strings, which is great for URLs and query parameters but doesn't really help you validating the JSON payload of your run-of-the-mill AJAX request. However, lewd comes with condition wrappers for many of validator's validation functions so you get the best of both worlds. 
 
 #### How can I do asynchronous validation?
 You can't. lewd is meant to do syntactic validation of your data, which can practically always be done synchronously. Support of asynchronous conditions is something I would like to add at some point, but there are no concrete plans as of now.

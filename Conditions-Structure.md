@@ -48,6 +48,7 @@ condition({ x: 42 });            // validates
 condition({ x: 42, y: true });   // validates
 condition({ x: 42, z: false });  // fails (key 'z' is unexpected)
 ```
+You can also explicitly forbid keys with the `forbidden` function, so you could write `lewd.Number().forbidden()`. In most cases you will have no need to do this, but there are [situations ](./Advanced-Usage#example) where it can be useful. 
 
 In cases where the object you are describing has more optional than required keys it makes sense to mark those instead. To do so you can change the default from *required* to *optional* by setting the `byDefault` option and using `lewd.required()`:
 ```javascript
@@ -97,3 +98,15 @@ Two things are important to note here. First, setting a default value automatica
 
 #### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.
+
+## lewd.unique
+Ensures that a value is an array and does not contain duplicate values.
+```javascript
+condition = lewd.unique();
+condition([1, '1']);  // validates successfully
+condition([1, 1]);    // fails
+```
+This condition will ignore any objects or arrays it encounters, so `lewd.unique()([1], [1])` will validate since it is essentially treated as an empty array. 
+
+#### Template data
+When a value is not unique the message template can access it via `${duplicate}` (and in human-readable form via `${duplicateStr}`).
