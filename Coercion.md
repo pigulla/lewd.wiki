@@ -18,7 +18,7 @@ To enable coercion for a condition simply call `.coerce()`:
 ```javascript
 var coercingCondition = lewd(Boolean).coerce();
 ```
-Keep in mind that not all conditions support coercion.
+Keep in mind that not all conditions support coercion and will throw an exception if you try to use them anyway.
 
 ### Order matters with coercion
 Unlike other conditions, those that do coercion manipulate the data they operate on. An important implication of this is that now the order in which conditions are evaluated matters. Consider the following example:
@@ -32,7 +32,7 @@ cond2([42.13, 42]);  // fails
 In the first case, the array is checked for uniqueness *before* its elements are transformed into integers. In the second case the check is done afterwards.
 
 ### A word of caution
-Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, coercing a value into something it is not is putting the cart before the horse. This is why only a few built-in conditions support coercion, specifically those where it can be done safely.
+Be careful when using coercion. The whole point of lewd is to make sure you have sound data to work with in the first place, coercing a value into something it is not is, in a sense, putting the cart before the horse. This is why only a few built-in conditions support coercion, specifically those where it can be done safely.
 
 Generally speaking, coercion should only be used on values you know are valid to convert them into something more convenient - [`lewd.isoDateTime`](./Conditions-Special#lewdisodatetime) is a good example of this. It is because of this reasoning that there is no string-to-number coercion for the `lewd.Number` condition, the key question being "what constitutes a valid number"? Is `"+42"` valid even though it could not be the result of a JavaScript number-to-string conversion (which would drop the plus sign)? What about `"1.7e3"` or `"100,42"`? It was a deliberate decision not to do this.
 

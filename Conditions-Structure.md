@@ -64,9 +64,9 @@ Sometimes you can't (or don't want to) explicitly list all valid keys or values.
 condition = lewd.object({ x: String }, { keys: /^[a-z]+$/, values: Number });
 condition({ x: '', y: 42, z: 0 });  // validates
 condition({ x: '', y: '42' });      // fails (the value '42' is not a number)
-condition({ x: '', Y: 42 });        // fails (42 does not match the regular expression)
+condition({ x: '', Y: 42 });        // fails ('Y' does not match the regular expression)
 ```
-If you specify the `keys` or `values` option, `allowExtra` automatically defaults to true.
+If you specify the `keys` or `values` option, `allowExtra` automatically defaults to `true`.
 
 You can also use a shortcut notation and specify the keys and values conditions inside the object itself using the special properties `$k` and `$v`:
 ```javascript

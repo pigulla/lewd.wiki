@@ -1,5 +1,5 @@
 # Logical Conditions
-If no conditions are specified, `all`. `some` and `none` will accept any value.
+If no conditions are specified, `all`, `some` and `none` will accept any value. E.g., `lewd.all()` will _never_ fail, no matter what input it receives.
 
 ## lewd.all
 Validates that a value is not refused by at least one of the given conditions.

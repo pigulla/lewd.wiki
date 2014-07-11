@@ -18,19 +18,19 @@ Also, only native JSON types are validated, namely strings, numbers, booleans, n
 Let's assume you want to make sure an object contains the properties `x` (which must be a number) and `y` (which must be an array of strings). With lewd you can simply write:
 ```javascript
 var data = { x: 42, y: ['a', 42, 'b'] };
-var validator = lewd({
+var condition = lewd({
     x: Number,
     y: [String]
 });
 
 // will throw an exception because 42 is not a string
-validator(data);
+condition(data);
 ```
 
 You can also construct more complex validation structures. For instance, if you want to ensure a list only contains strings that start with "1" and  booleans (in any combination), you can do this:
 
 ```javascript
-validator = lewd.array(lewd.some(lewd.all(String, /^1/), Boolean)),
+condition = lewd.array(lewd.some(lewd.all(String, /^1/), Boolean)),
 ```
 
 ## Installation
@@ -43,8 +43,8 @@ You can then simply require the module:
 ```javascript
 var lewd = require('lewd');
 
-var validator = lewd(Boolean);
-validator(42); // fails because 42 is not a boolean value
+var condition = lewd(Boolean);
+condition(42); // fails because 42 is not a boolean value
 ```
 
 ## Getting Started
@@ -63,4 +63,4 @@ For a more complete overview please take a look at the [getting started](./Getti
 
 
 ## Contributing
-You found a bug, fixed a typo or came up with a cool new feature? Feel free to open issues or send pull requests and I'll do my best to merge them. Please make sure you add tests as needed and reference the issue number in your commit (please open one if necessary). Bonus points are awarded for not breaking any jshint rules.
+You found a bug, fixed a typo or came up with a cool new feature? Feel free to open issues or send pull requests and I'll do my best to merge them. Please make sure you add tests as needed and reference the issue number in your commit (please open one if necessary). Bonus points are awarded for not breaking any JSHint and JSCS rules (`grunt test-local` is your friend).

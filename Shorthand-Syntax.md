@@ -24,7 +24,7 @@ Shorthand Syntax | Regular Syntax| Notes
 Most conditions wrap values automatically so you don't have to do that yourself. For instance, the most verbose way to define an object with two properties would be:
 ```javascript
 lewd.object({
-    x: lewd(Number),
+    x: lewd.Number(),
     y: lewd.array(lewd.Number(), lewd.range({ max: 10 }));
 });
 ```

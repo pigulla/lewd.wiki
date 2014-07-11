@@ -1,7 +1,7 @@
 # Specialized Conditions
 
 ## lewd.integer
-Ensures that a value is an integer. Since there is no actual integer data type in JavaScript this condition instead checks if the value is a number and is equal to its rounded value.
+Ensures that a value is an integer. Since there is no actual integer data type in JavaScript this condition instead checks if the value is both a number and equal to its rounded value.
 ```javascript
 condition = lewd.integer();
 condition(13);     // validates successfully

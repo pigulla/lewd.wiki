@@ -71,20 +71,20 @@ condition.find('myCondition');
 ```
 
 #### Example
-A real-world example where the feature described above comes in very handy is the definition data structures for REST entities. When manipulating an entity you typically want the `id` field to be present, whereas you do not want it to be set when creating a new entity:
+A real-world example where the feature described above comes in very handy is the definition data structures for REST entities. When manipulating an entity you typically want the `id` field to be present, whereas you do not want it to be set when creating one:
 ```javascript
-entityCond = lewd({
+entityCondition = lewd({
     id: lewd.integer().as('id-prop'),
     name: String
 });
 
 // validate data for creating a new entity
-entityCond.get('id-prop').forbidden();
-entityCond(data);
+entityCondition.get('id-prop').forbidden();
+entityCondition(data);
 
 // validate data for updating an existing entity
-entityCond.get('id-prop').required();
-entityCond(data);
+entityCondition.get('id-prop').required();
+entityCondition(data);
 ```
 
 ## Validating related values
