@@ -20,7 +20,7 @@ family = lewd({
 ```
 This pattern allows you to define reoccurring conditions in one place and use them wherever and how often you need.
 
-## Retrieving conditions by name
+## Named Conditions
 Usually you only need to hold on to the topmost condition. However, in some circumstances it may be necessary to change properties of a nested condition. One way of doing this is explicitly assigning the condition to a variable as shown in the section above:
 ```javascript
 age = lewd.optional(Number);
