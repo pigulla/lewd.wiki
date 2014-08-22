@@ -1,6 +1,10 @@
 ###### [Overview](./Home)
 ###### [Getting Started](./Getting-Started)
 ###### [Advanced Usage](./Advanced-Usage)
+ - [Reusing Conditions](./Advanced-Usage#reusing-conditions)
+ - [Named Conditions](./Advanced-Usage#named-conditions)
+ - [Validating Related Values](./Advanced-Usage#validating-related-values)
+
 ###### [Conditions](./Conditions)
  - [Type](./Conditions-Type)
  - [Logical](./Conditions-Logic)
