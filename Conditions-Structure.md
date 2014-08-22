@@ -58,6 +58,21 @@ lewd.object({ x: Number, y: lewd.optional(Boolean) }, { byDefault: 'required' })
 lewd.object({ x: lewd.required(Number), y: Boolean }, { byDefault: 'optional' });
 ```
 
+You can also use the following alternative syntax:
+```javascript
+lewd(Number).optional();  // the same as lewd.optional(Number)
+```
+
+It is also possible to mark all properties of an object as optional or required (overriding whatever their current status is):
+```javascript
+// Remember, by default all keys are required
+var condition = lewd({ s: String, n: Number, o: Object });
+
+// Now we make them optional
+cond.allOptional();
+```
+This can be useful if you want to support [PATCH](http://tools.ietf.org/html/rfc5789) requests and need to relax your specification.
+
 #### Validating keys and values generically
 Sometimes you can't (or don't want to) explicitly list all valid keys or values. In these cases you can use the `keys` and `values` config options, respectively. They accept any condition and are applied to all keys or values that are not otherwise specified:
 ```javascript
