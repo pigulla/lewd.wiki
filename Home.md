@@ -47,6 +47,8 @@ var condition = lewd(Boolean);
 condition(42); // fails because 42 is not a boolean value
 ```
 
+As of 0.6.0 lewd can be used in the browser as a [UMD](https://github.com/umdjs/umd) module which can be found in the `dist` folder. Please note that this feature is still experimental. 
+
 ## Getting Started
 Validation is done in two steps. First, a condition is generated. Values can then be validated against that condition.
 
