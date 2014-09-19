@@ -64,13 +64,13 @@ Also, you can utilize the following properties to construct more helpful message
 ##### The `path` and `pathStr` properties
 The `path` property contains the "path" from the root of the validated value to the item that actually caused the validation to fail. Each object and array adds a step by appending the name of the key or the index of the element to the path array, respectively. For top level values, i.e. values that are not contained in an array or object, the `path` array is empty. 
 
-For instance, if an array has an invalid value at index two, the corresponding path will be `['#2']`. If an object has an invalid property `x`, the path will be `['x']`. For more deeply nested objects and arrays the path property will obviously contain more entries:
+For instance, if an array has an invalid value at index two, the corresponding path will be `[2]`. If an object has an invalid property `x`, the path will be `['x']`. For more deeply nested objects and arrays the path property will obviously contain more entries:
 ```javascript
 var o = { x: [{ a: 42 }] }
-// the path of the value 42 is ['x', '#0', 'a']
+// the path of the value 42 is ['x', 0, 'a']
 ```
 
-For convenience, a stringifed version of `path` is readily available as `pathStr`. It is the same as `e.path.join('.')`  except that it defaults to `.` (instead of the empty string) for top level values.
+For convenience, a stringifed version of `path` is readily available as `pathStr`. It uses the same format as [JSON Pointer](http://tools.ietf.org/html/rfc6901) except that it prepends `$k:` if it needs to reference a key instead of a value. So given some object `{ a: 42 }`, the value of property `a` would be referenced as `/a` whereas the key itself is `/$k:a`.
 
 ##### The `value` and `valueStr` properties
 The raw value that caused the validation to fail is stored in the exception's `value` property. If you want to display that value when creating your actual error message you may want to use the `valueStr` property instead, which contains an already stringified, human-readable version of `value`. It will, for instance, show `<string:30>"some re..."` instead of `"some really really long string"`.
