@@ -12,9 +12,15 @@ lewd.creditcard()('5398228707871528');     // fails
 ## lewd.email
 Ensures that a value is a string representing a syntactically valid email address. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isEmail` function.
 ```javascript
-condition = lewd.email();
 lewd.email()('foo@bar.com');  // validates successfully
 lewd.email()('email@');       // fails
+```
+
+## lewd.fqdn
+Ensures that a value is a string representing a syntactically valid fully qualified domain name. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isFQDN` function.
+```javascript
+lewd.fqdn()('foo--bar.com'');  // validates successfully
+lewd.fqdn()('domain.com/');    // fails
 ```
 
 ## lewd.ip
