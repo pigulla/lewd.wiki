@@ -116,4 +116,4 @@ post = lewd({
 
 post.allOptional(); // throws a ConditionLockedException
 ```
-The lock state is final and can not be undone. Also, it is applied recursively to all its nested conditions so beware of any side effects that may have when you [reuse conditions](user-content-reusing-conditions).
+The lock state is final and can not be undone. Also, it is applied recursively to all its nested conditions so beware of any side effects that may have when you [reuse conditions](./Advanced-Usage#user-content-reusing-conditions).
