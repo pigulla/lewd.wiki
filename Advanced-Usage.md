@@ -20,6 +20,8 @@ family = lewd({
 ```
 This pattern allows you to define reoccurring conditions in one place and use them wherever and how often you need.
 
+---
+
 ## Named Conditions
 Usually you only need to hold on to the topmost condition. However, in some circumstances it may be necessary to change properties of a nested condition. One way of doing this is explicitly assigning the condition to a variable as shown in the section above:
 ```javascript
@@ -87,6 +89,8 @@ entityCondition.get('id-prop').required();
 entityCondition(data);
 ```
 
+---
+
 ## Validating related values
 In practice it is oftentimes not sufficient to only validate an object's properties individually but look at them in combination instead. There is no built-in mechanism for this in lewd but you can easily implement it using [custom conditions](./Custom-Conditions):
 ```javascript
@@ -98,3 +102,18 @@ condition = lewd.all({
 });
 ```
 In order for this to function properly you should make sure the value you are validating meets all the implicit assumptions your custom function makes. In the case above, the first condition ensures that `value` actually has a `min` and `max` property and that both are numbers.
+
+---
+
+## Locking down conditions
+Occasionally you may want to ensure a condition is not being changed after it was created, for instance if you define it in a separate module that you use from multiple files in your application. To do that you can use the `lock` method:
+
+```javascript
+post = lewd({
+    id: Number,
+    text: String
+}).lock();
+
+post.allOptional(); // throws a ConditionLockedException
+```
+The lock state is final and can not be undone. Also, it is applied recursively to all its nested conditions so beware of any side effects that may have when you [reuse conditions](user-content-reusing-conditions).

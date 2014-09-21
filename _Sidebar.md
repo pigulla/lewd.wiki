@@ -4,6 +4,7 @@
  - [Reusing Conditions](./Advanced-Usage#reusing-conditions)
  - [Named Conditions](./Advanced-Usage#named-conditions)
  - [Validating Related Values](./Advanced-Usage#validating-related-values)
+ - [Locking Conditions](./Advanced-Usage#locking-down-conditions)
 
 ###### [Conditions](./Conditions)
  - [Type](./Conditions-Type)
