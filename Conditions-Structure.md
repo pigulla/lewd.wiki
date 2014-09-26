@@ -109,7 +109,7 @@ condition = lewd.object({
     a: lewd(Number).default(42)
 });
 ```
-Two things are important to note here. First, setting a default value automatically marks the property as optional. You can override this by calling `.required()` afterwards, essentially voiding the default. Secondly, the default value will still be validated like any other, so make sure it satisfies the corresponding condition.
+Three things are important to note here. First, setting a default value automatically marks the property as optional. You can override this by calling `.required()` afterwards, essentially voiding the default. Secondly, the default value will still be validated like any other, so make sure it satisfies the corresponding condition. And finally, be aware that using non-primitive default values can lead to [unexpected behaviour](./FAQ#Why-do-my-default-values-behave-strangely).
 
 #### Template data
 When a missing or unexpected key is found the message template can access its name via `${key}`.

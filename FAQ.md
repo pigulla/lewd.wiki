@@ -1,17 +1,12 @@
 # FAQ
 
-#### Why not simply use validator.js?
-[validator.js](https://github.com/chriso/validator.js) is a great library but it scratches a different itch. It only works with strings, which is great for URLs and query parameters but doesn't really help you validating the JSON payload of your run-of-the-mill AJAX request. However, lewd comes with condition wrappers for many of validator's validation functions so you get the best of both worlds. 
-
----
-
 #### How can I do asynchronous validation?
 You can't. lewd is meant to do syntactic validation of your data, which can practically always be done synchronously. Support of asynchronous conditions is something I would like to add at some point, but there are no concrete plans as of now.
 
 ---
 
 #### lewd errors don't say *where* a problem occurred!
-The exception that is thrown contains that information, but it's `message` property, which is what is shown in the console, doesn't. In other words:
+The exception that is thrown contains that information, but it is not shown when it is output to the console via `console.log` and the like. Instead, force a serialization so that the exception's `toString` method is called:
 
 ```javascript
 lewd({ x: Number })({ x: 'not a number' });
@@ -20,11 +15,30 @@ lewd({ x: Number })({ x: 'not a number' });
 try {
     lewd({ x: Number })({ x: 'not a number' });
 } catch (e) {
-    // access the location via e.path or e.pathStr
+    console.log(e.toString());
+    // outputs "Condition violation at "/x": must be of type number"
 }
 ```
 
 For more details see the [handling validation failures](./Getting-Started#handling-validation-failures) section.
+
+---
+
+#### Why do my default values behave strangely?
+Be careful when using non-primitive values for defaults. Since they are passed by reference you might get unexpected (and unwanted) side effects:
+
+```javascript
+var condition = lewd({
+    x: lewd(Array).optional().default([])
+});
+
+var value_one = c({});
+value_one.x.push(42);
+// value_one is { x: [42] }
+
+var value_two = c({});
+// value_two also is { x: [42] } !
+```
 
 ---
 
@@ -48,3 +62,8 @@ What you will have to do is use the `object` condition explicitly:
 ```javascript
 lewd.object({ x: Number, y: String }, { byDefault: 'optional' });
 ```
+
+---
+
+#### Why not simply use validator.js?
+[validator.js](https://github.com/chriso/validator.js) is a great library but it scratches a different itch. It only works with strings, which is great for URLs and query parameters but doesn't really help you validating the JSON payload of your run-of-the-mill AJAX request. However, lewd comes with condition wrappers for many of validator's validation functions so you get the best of both worlds. 
