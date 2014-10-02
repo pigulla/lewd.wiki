@@ -102,6 +102,16 @@ condition = lewd.object(
 ```
 When `removeExtra` is enabled the object will effectively never fail validation due to invalid or extraneous keys (because any failed validation will simply cause the corresponding property to be removed). 
 
+#### Ignoring extra functions
+lewd is meant to work on "JSON objects" which can by definition not contain any functions. A different but related use case is validating command line options, e.g. with [argparse](https://www.npmjs.org/package/argparse). argparse returns an object that contains functions in addition to the actual parameters from the command line. You can force lewd to ignore these by setting the `ignoreExtraFunctions` flag:
+```javascript
+// configure argparse
+var options = parser.parseArgs(),
+    condition = lewd.object({ /* ... */ }, { ignoreExtraFunctions: true });
+
+condition(options); // ignores additional functions like "isset" 
+```
+
 #### Default values
 For optional properties a default value can be provided via `.default(value)` that will be substituted if the property is missing:
 ```javascript
