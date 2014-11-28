@@ -4,7 +4,6 @@ These conditions take a closer look at the values themselves. They usually requi
 ## lewd.creditcard
 Ensures that a value is a string representing a syntactically valid credit card number. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isCreditCard` function.
 ```javascript
-condition = lewd.creditcard();
 lewd.creditcard()('4716-2210-5188-5662');  // validates successfully
 lewd.creditcard()('5398228707871528');     // fails
 ```
@@ -74,6 +73,13 @@ This condition only accepts primitive values, i.e. strings, numbers, booleans an
 
 #### Template data
 When a value does not match the message template can access the expected value via `${literal}` (and in human-readable form via `${literalStr}`).
+
+## lewd.mongoId
+Ensures that a value is a string representing a syntactically valid MongoDB object id. This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isMongoId` function.
+```javascript
+lewd.mongoId()('507f1f77bcf86cd799439011');   // validates successfully
+lewd.mongoId()('507f1f77bcf86cd799439011 ');  // fails
+```
 
 ## lewd.range
 Ensures that a value is within a certain numeric range.
