@@ -41,7 +41,7 @@ In fact, conditions that take no parameters can even be used without actually in
 lewd({
     count: lewd.integer,
     date: lewd.isoDateTime,
-    name: lewd.String
+    name: String
     ids: lewd.all([lewd.integer], lewd.unique))
 });
 ```

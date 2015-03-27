@@ -44,6 +44,21 @@ The notations `lewd.optional(condition)` and `condition.optional()` are equivale
 
 ***
 
+### "Asynchronous" validations
+
+lewd does not currently support asynchronous validation. However, for Node.js-developers a pseudo-async interface is available:
+ 
+```js
+validator = lewd(...);
+validator.verify(value, function (error, result) {
+    // ...
+});
+```
+
+This function is only asynchronous in the sense that it is executed on `[process.nextTick](https://nodejs.org/api/process.html#process_process_nexttick_callback)`. 
+
+***
+
 ### Handling validation failures
 When a validator fails it throws an `ConditionValidationException` which you should catch and handle. They have a `message` property describing the nature of the error that occurred:
 ```javascript
