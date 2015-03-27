@@ -1,6 +1,17 @@
 # Type Conditions
 The expected type of all type conditions are available within the message template via `${type}`, e.g. `lewd(Number).because('expected was: ${type}')`.
 
+## lewd.any
+Ensure that a value is JSON-serializable, i.e. it is an boolean, number, string, null or arrays or objects thereof. If the value is an object or array, its contents are checked recursively.
+
+```javascript
+lewd.any()('hey');          // validates successfully
+lewd.any()(/foo/);          // fails
+lewd.any()([1, 2, /foo/]);  // fails
+```
+
+If you do not need the value to be a proper "JSON value", use [lewd.undefined](./Conditions-Type#lewdundefined) instead.
+
 ## lewd.Array
 Ensure that a value is an array.
 
@@ -49,7 +60,6 @@ Keep in mind that this condition only accepts plain JavaScript objects, i.e. obj
 
 Do not confuse this condition with `lewd.object` in lower case. This condition does nothing but a simple type check whereas `lewd.object` also validates the content, i.e. the properties and their values.
 
-
 ## lewd.String
 Ensure that a value is of type `string`.
 
@@ -73,3 +83,5 @@ This condition is useful if you want to want to make sure an object has a specif
 ```javascript
 lewd({ myKey: undefined });
 ```
+
+This condition is also available as `lewd.ignore()`.
