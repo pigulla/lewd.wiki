@@ -43,6 +43,14 @@ lewd.isbn(10)('3-401-01319-X');  // validates successfully
 lewd.isbn(13)('3-8362-2119-5');  // fails
 ```
 
+## lewd.isin
+Ensures that a value is a string representing a syntactically valid ISIN (stock/security identifier). This is a wrapper around [validator.js](https://github.com/chriso/validator.js)'s `isISIN` function.
+```javascript
+condition = lewd.isin();
+condition()('DE000BAY0017');      // validates successfully
+condition()('5398228707871528');  // fails
+```
+
 ## lewd.len
 Ensures that a value's length is within a certain numeric range. This condition will fail if the passed-in value is neither a string nor an array.
 ```javascript
